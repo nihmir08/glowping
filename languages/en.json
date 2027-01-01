@@ -71,6 +71,8 @@
       "map": "World map"
     },
     "mapStart": "Your PC",
+    "mapFrom": "Answers from {city}",
+    "mapWorldwide": "{host} runs on {network}, with servers all over the world. The closest one answers, that is why the way is so short.",
     "mapStations": {
       "one": "Station {numbers}",
       "other": "Stations {numbers}"

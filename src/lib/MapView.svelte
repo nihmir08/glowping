@@ -4,7 +4,7 @@
   import { look } from './look.svelte';
   import type { Measurement } from './measurement.svelte';
   import { followPackets, Journey } from './packets.svelte';
-  import { brokenFrom, known, stationName } from './stations';
+  import { brokenFrom, isWorldwide, known, stationName } from './stations';
   import { country, kilometers, month, ms, t } from './text.svelte';
   import { kilometersBetween, project, world, type World } from './world';
 
@@ -89,6 +89,15 @@
     return all.length > 1 ? `${all[0]}–${all.at(-1)}` : String(all[0] ?? '');
   };
   const total = $derived(way.reduce((sum, { km }) => sum + km, 0));
+
+  /** Where the target itself is, and the network that makes it seem so close. */
+  const arrival = $derived.by(() => {
+    const last = (view?.rows.length ?? 0) - 1;
+    const stop = way.at(-1);
+    if (!view || !view.rows[last]?.target || view.rows[last].best === null || !stop?.rows.includes(last)) return null;
+    const worldwide = isWorldwide(view.rows[last], view.stations[last]) ? view.stations[last].network : null;
+    return { city: stop.site.city, worldwide };
+  });
 
   /** The same city can be visited several times; on the map it is one dot. */
   const places = $derived.by(() => {
@@ -445,7 +454,13 @@
       {@render gap(stops.rest)}
       <li class="end">
         <span class="rail"><span class="icon" aria-hidden="true">&#xE7C1;</span></span>
-        <b class="host">{measurement.host}</b>
+        <div>
+          <b class="host">{measurement.host}</b>
+          {#if arrival}
+            <span class="small-text">{t.mapFrom(arrival.city)}</span>
+            {#if arrival.worldwide}<p class="small-text why">{t.mapWorldwide(measurement.host, arrival.worldwide)}</p>{/if}
+          {/if}
+        </div>
       </li>
     </ol>
     <div class="notes small-text">
@@ -626,12 +641,26 @@
   }
 
   .end:last-child > .rail::before {
-    bottom: 50%;
+    bottom: auto;
+    height: 14px;
   }
 
   .end {
     align-items: center;
     min-height: 32px;
+  }
+
+  .end:last-child {
+    align-items: start;
+  }
+
+  .end .host {
+    display: block;
+    line-height: 26px;
+  }
+
+  .why {
+    margin: 6px 0 4px;
   }
 
   .end b {
@@ -748,7 +777,7 @@
     border-top: 1px solid var(--divider);
   }
 
-  .notes:empty {
+  .notes:not(:has(*)) {
     display: none;
   }
 

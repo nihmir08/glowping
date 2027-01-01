@@ -30,7 +30,7 @@ pub struct Clue {
 #[serde(rename_all = "camelCase")]
 pub enum Source {
     Name,
-    /// It lies between two stations whose places are known, or the database agrees with one of them.
+    /// It answers as quickly as a station whose place is known, lies between two of them, or the database agrees.
     Neighbor,
     /// Only a database says so, but the times fit.
     Database,
@@ -50,7 +50,11 @@ const TOLERANCE: f32 = 150.0;
 /// Places this close together are one: suburbs, airports, data centers outside the city.
 const NEAR: f32 = 70.0;
 /// Routers answer more or less quickly. So many milliseconds may be missing for a distance.
-const SLACK: f32 = 2.5;
+const SLACK: f32 = 1.5;
+/// Two stations that differ less than this are in the same region: there and back, light gets 100 kilometers far.
+const TOGETHER: f32 = 1.0;
+/// A station that takes so much longer than the one before is not in the same city, whatever its name says.
+const ELSEWHERE: f32 = 8.0;
 
 /// In kilometers, on the surface of the earth.
 pub fn distance(a: &Site, b: &Site) -> f32 {
@@ -98,53 +102,92 @@ pub fn trace(clues: &[Clue]) -> Vec<Option<Found>> {
             (own, later) => own.or(later),
         };
     }
+    // The end of a line to another city often bears the name of the city where the line begins.
+    let named: Vec<usize> = (0..sure.len()).filter(|&i| sure[i].is_some()).collect();
+    if let [.., before, last] = named[..] {
+        let same = matches!((&sure[before], &sure[last]), (Some(a), Some(b)) if distance(a, b) <= NEAR);
+        if same && matches!((times[before], times[last]), (Some(a), Some(b)) if b - a > ELSEWHERE) {
+            sure[last] = None;
+        }
+    }
+    let within = |a: usize, b: usize, most: f32| matches!((times[a], times[b]), (Some(a), Some(b)) if (a - b).abs() <= most);
+    // On long ways times differ more, without meaning anything.
+    let roughly = |a: usize, b: usize, most: f32, share: f32| within(a, b, most.max(times[a].unwrap_or(0.0) * share));
     // There and back along the line takes at least this long.
     let fits = |from: (&Site, usize), to: (&Site, usize)| match (times[from.1], times[to.1]) {
         (Some(before), Some(after)) => distance(from.0, to.0) * 2.0 / LIGHT <= after - before + SLACK,
         _ => true,
     };
 
-    let mut found: Vec<Option<Found>> = Vec::with_capacity(clues.len());
-    for (i, clue) in clues.iter().enumerate() {
+    let neighbor = |site: &Site| Found {
+        site: site.clone(),
+        source: Source::Neighbor,
+    };
+    let certain = |i: usize| -> Option<Found> {
         if let Some(site) = &sure[i] {
-            found.push(Some(Found {
+            return Some(Found {
                 site: site.clone(),
                 source: Source::Name,
-            }));
-            continue;
+            });
         }
+        // Silent stations are not worth a place of their own.
+        clues[i].best?;
         let before = sure[..i].iter().rposition(Option::is_some).and_then(|n| Some((sure[n].as_ref()?, n)));
         let after = sure[i + 1..].iter().position(Option::is_some).map(|n| n + i + 1).and_then(|n| Some((sure[n].as_ref()?, n)));
-        let neighbor = |site: &Site| Found {
-            site: site.clone(),
-            source: Source::Neighbor,
-        };
-        let close = |vague: &Site| {
-            [before, after]
+        let close = clues[i].vague.as_ref().and_then(|vague| {
+            let near = [before, after]
                 .into_iter()
                 .flatten()
-                .map(|(site, _)| site)
-                .filter(|site| distance(site, vague) <= NEAR)
-                .min_by(|a, b| distance(a, vague).total_cmp(&distance(b, vague)))
+                .filter(|(site, n)| distance(site, vague) <= NEAR && roughly(*n, i, 3.0 * TOGETHER, 0.05));
+            near.map(|(site, _)| site).min_by(|a, b| distance(a, vague).total_cmp(&distance(b, vague)))
+        });
+        let between = before.zip(after).filter(|((a, _), (b, _))| distance(a, b) <= NEAR).map(|((a, _), _)| a);
+        // What comes after a known station is reached through it. Before it, less is certain.
+        let behind = before.filter(|(_, n)| within(*n, i, TOGETHER));
+        let quick = behind.or(after.filter(|(_, n)| within(*n, i, TOGETHER / 2.0))).map(|(site, _)| site);
+        close.or(between).or(quick).map(neighbor)
+    };
+    let mut found: Vec<Option<Found>> = (0..clues.len()).map(certain).collect();
+
+    // For the rest there is only the database. Stations in a row that answer equally quickly are in one place, so they
+    // vote: the entries for single routers are often wrong.
+    let mut i = 0;
+    while i < found.len() {
+        if found[i].is_some() || best[i].is_none() {
+            i += 1;
+            continue;
+        }
+        let end = (i..found.len())
+            .find(|&n| found[n].is_some() || (best[n].is_some() && !roughly(i, n, TOGETHER, 0.02)))
+            .unwrap_or(found.len());
+        let last = (0..i).rev().find_map(|n| found[n].clone().map(|found| (found, n)));
+        let next = (end..found.len()).find_map(|n| found[n].clone().map(|found| (found, n)));
+        let suitable = |n: usize| {
+            clues[n].best.and(clues[n].vague.as_ref()).filter(|vague| {
+                let left = last.as_ref().is_none_or(|(last, before)| {
+                    let back = last.source != Source::Database && distance(&last.site, vague) <= NEAR && !roughly(*before, n, ELSEWHERE, 0.15);
+                    !back && fits((&last.site, *before), (vague, n))
+                });
+                left && next.as_ref().is_none_or(|(next, after)| fits((vague, n), (&next.site, *after)))
+            })
         };
-        // Silent stations are not worth a place of their own.
-        let here = clue.best.and(clue.vague.as_ref());
-        let place = match (before, after) {
-            _ if clue.best.is_none() => None,
-            _ if here.and_then(close).is_some() => here.and_then(close).map(neighbor),
-            (Some((a, _)), Some((b, _))) if distance(a, b) <= NEAR => Some(neighbor(a)),
-            _ => here
-                .filter(|vague| {
-                    // The latest place that is known at all, sure or not.
-                    let last = found.iter().enumerate().rev().find_map(|(n, found)| found.as_ref().map(|found| (&found.site, n)));
-                    last.is_none_or(|last| fits(last, (vague, i))) && after.is_none_or(|next| fits((vague, i), next))
-                })
-                .map(|vague| Found {
-                    site: vague.clone(),
-                    source: Source::Database,
-                }),
-        };
-        found.push(place);
+        let candidates: Vec<&Site> = (i..end).filter_map(suitable).collect();
+        let votes = |site: &Site| candidates.iter().filter(|other| distance(other, site) <= NEAR).count();
+        // Among equals the one closest to the target: the addresses of servers are known better than those of routers. At
+        // the very beginning it is the first one, which is next door.
+        let chosen = candidates
+            .iter()
+            .enumerate()
+            .max_by_key(|(n, site)| (votes(site), if last.is_none() { candidates.len() - n } else { *n }))
+            .map(|(_, site)| Found {
+                site: (*site).clone(),
+                source: Source::Database,
+            });
+        let place = chosen.or_else(|| last.filter(|(_, before)| within(*before, i, TOGETHER)).map(|(last, _)| last));
+        for n in (i..end).filter(|&n| best[n].is_some()) {
+            found[n] = place.clone();
+        }
+        i = end;
     }
 
     let mut all: Vec<Option<Site>> = found.iter().map(|found| found.as_ref().map(|found| found.site.clone())).collect();
@@ -223,7 +266,7 @@ mod tests {
         assert_eq!(
             found,
             [
-                "-",
+                "Frankfurt",
                 "Frankfurt",
                 "Frankfurt",
                 "Amsterdam",
@@ -242,7 +285,7 @@ mod tests {
         // Berlin is possible, a detour past Munich within one millisecond is not.
         assert_eq!(
             route(&[(5.5, "", "Berlin"), (7.1, "", "Unterföhring"), (8.6, "", "Unterföhring"), (8.8, "Frankfurt", "")]),
-            ["Berlin?", "-", "-", "Frankfurt"]
+            ["Berlin?", "-", "Frankfurt", "Frankfurt"]
         );
         // An address of a company from Sydney that answers within 14 milliseconds.
         assert_eq!(route(&[(9.0, "Frankfurt", ""), (14.0, "", "Sydney")]), ["Frankfurt", "-"]);
@@ -260,7 +303,45 @@ mod tests {
     #[test]
     fn slow_routers_do_not_hide_the_way() {
         // The second one answers late. What counts is that the third is reached quickly.
-        assert_eq!(route(&[(8.0, "Frankfurt", ""), (60.0, "", "New York"), (9.0, "", "Berlin")]), ["Frankfurt", "-", "-"]);
+        assert_eq!(route(&[(8.0, "Frankfurt", ""), (60.0, "", "New York"), (11.0, "", "New York")]), ["Frankfurt", "-", "-"]);
+    }
+
+    #[test]
+    fn what_answers_as_quickly_is_in_the_same_region() {
+        // A large website with a server next door. The database knows its head office.
+        assert_eq!(
+            route(&[(0.5, "Frankfurt", ""), (0.6, "Frankfurt", ""), (1.3, "", ""), (1.3, "", "New York")]),
+            ["Frankfurt", "Frankfurt", "Frankfurt", "Frankfurt"]
+        );
+        // The same, but nothing except the database knows the first place either.
+        assert_eq!(route(&[(0.5, "", "Frankfurt"), (1.3, "", "New York")]), ["Frankfurt?", "Frankfurt?"]);
+        assert_eq!(route(&[(0.5, "Frankfurt", ""), (4.0, "", "")]), ["Frankfurt", "-"], "too far to tell");
+    }
+
+    #[test]
+    fn entries_of_the_database_vote() {
+        assert_eq!(
+            route(&[(0.5, "Frankfurt", ""), (30.1, "", "Groningen"), (30.4, "", "Berlin"), (30.2, "", "Berlin")]),
+            ["Frankfurt", "Berlin?", "Berlin?", "Berlin?"]
+        );
+        // Ten milliseconds after Frankfurt nothing is in Frankfurt any more.
+        assert_eq!(
+            route(&[(0.5, "Frankfurt", ""), (11.0, "", "Offenbach"), (11.2, "", "Berlin")]),
+            ["Frankfurt", "Berlin?", "Berlin?"]
+        );
+    }
+
+    #[test]
+    fn the_end_of_a_long_line_is_not_where_it_begins() {
+        assert_eq!(
+            route(&[(0.4, "Frankfurt", ""), (16.8, "Frankfurt", ""), (17.4, "", "Berlin")]),
+            ["Frankfurt", "Berlin?", "Berlin?"]
+        );
+        // There and back is something else.
+        assert_eq!(
+            route(&[(8.0, "Frankfurt", ""), (15.0, "Amsterdam", ""), (19.0, "Frankfurt", "")]),
+            ["Frankfurt", "Amsterdam", "Frankfurt"]
+        );
     }
 
     #[test]

@@ -2,6 +2,12 @@
 
 Each version is listed here under `## <version>`. The section becomes the release text on GitHub and is shown in Glowping before an update is installed.
 
+## 1.0.1
+
+- The world map explains why many ways are so short: large websites have servers everywhere, and the closest one answers.
+- The map knows far more places, and finds most of them without the additional data. Stations that answer as quickly as a known one are shown in the same region.
+- Fewer wrong places: abbreviations in names that only look like a city are no longer taken for one.
+
 ## 1.0.0
 
 First public release.

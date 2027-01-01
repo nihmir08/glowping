@@ -8,7 +8,10 @@ use std::{net::IpAddr, path::Path};
 use glowping_core::map::Site;
 use maxminddb::{geoip2, MaxMindDbError, Mmap, Reader};
 
-use crate::{hubs::known_city, network_of};
+use crate::{
+    hubs::{known_city, region_of},
+    network_of,
+};
 
 pub struct Places(Reader<Mmap>);
 
@@ -52,12 +55,12 @@ impl Places {
         if let Some(site) = known_city(city).filter(|site| site.country == country) {
             return Some(site);
         }
-        Some(Site {
+        Some(region_of(Site {
             city: city.to_string(),
             country: country.to_string(),
             latitude: latitude as f32,
             longitude: longitude as f32,
-        })
+        }))
     }
 }
 

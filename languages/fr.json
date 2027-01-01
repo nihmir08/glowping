@@ -71,6 +71,8 @@
       "map": "Carte du monde"
     },
     "mapStart": "Votre PC",
+    "mapFrom": "Répond depuis {city}",
+    "mapWorldwide": "{host} est hébergé chez {network}, avec des serveurs dans le monde entier. C’est le plus proche qui répond, d’où ce trajet si court.",
     "mapStations": {
       "one": "Étape {numbers}",
       "other": "Étapes {numbers}"

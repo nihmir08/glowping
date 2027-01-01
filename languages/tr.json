@@ -71,6 +71,8 @@
       "map": "Dünya haritası"
     },
     "mapStart": "Bilgisayarınız",
+    "mapFrom": "Yanıtın geldiği yer: {city}",
+    "mapWorldwide": "{host}, dünyanın her yerinde sunucuları olan {network} üzerinde çalışıyor. En yakını yanıt veriyor, yol bu yüzden bu kadar kısa.",
     "mapStations": {
       "one": "Durak {numbers}",
       "other": "Duraklar {numbers}"

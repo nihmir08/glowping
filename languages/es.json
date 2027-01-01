@@ -71,6 +71,8 @@
       "map": "Mapamundi"
     },
     "mapStart": "Tu PC",
+    "mapFrom": "Responde desde {city}",
+    "mapWorldwide": "{host} funciona en {network}, con servidores en todo el mundo. Responde el más cercano, por eso el camino es tan corto.",
     "mapStations": {
       "one": "Nodo {numbers}",
       "other": "Nodos {numbers}"

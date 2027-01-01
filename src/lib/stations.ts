@@ -49,3 +49,13 @@ export function brokenFrom(shown: Shown) {
   if (hit >= 0 || !target?.received || !gone(shown, rowKey(target))) return hit < 0 ? Infinity : hit;
   return view.rows.findLastIndex((row) => row.received > 0 && !gone(shown, rowKey(row))) + 1;
 }
+
+/** Networks with servers in many cities, where the closest one answers. Websites with one of them seem to be next door. */
+const WORLDWIDE = new Set([
+  714, 2635, 2906, 6185, 8075, 13335, 14618, 15169, 16509, 16625, 19551, 20940, 22822, 30148, 32590, 32934, 33438, 36459, 54113, 60068, 199524, 209242, 396982,
+]);
+/** In milliseconds: further away it is not the closest one that answers. */
+const CLOSE_BY = 40;
+
+/** Whether the target only seems to be close, because its network has servers everywhere. */
+export const isWorldwide = (row: Row, station: Station) => station.asn !== null && WORLDWIDE.has(station.asn) && row.best !== null && row.best < CLOSE_BY;

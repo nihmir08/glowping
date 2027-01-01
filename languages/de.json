@@ -71,6 +71,8 @@
       "map": "Weltkarte"
     },
     "mapStart": "Dein PC",
+    "mapFrom": "Antwortet aus {city}",
+    "mapWorldwide": "{host} läuft bei {network} und damit auf Servern in aller Welt. Geantwortet hat der nächste, deshalb ist der Weg so kurz.",
     "mapStations": {
       "one": "Station {numbers}",
       "other": "Stationen {numbers}"

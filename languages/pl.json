@@ -71,6 +71,8 @@
       "map": "Mapa świata"
     },
     "mapStart": "Twój komputer",
+    "mapFrom": "Miejsce odpowiedzi: {city}",
+    "mapWorldwide": "{host} działa w sieci {network}, która ma serwery na całym świecie. Odpowiada najbliższy, dlatego droga jest taka krótka.",
     "mapStations": {
       "one": "Węzeł {numbers}",
       "few": "Węzły {numbers}",

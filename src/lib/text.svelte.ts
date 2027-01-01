@@ -5,6 +5,8 @@ const GAPS = {
   percent: ['value'],
   loss: ['percent'],
   comparisonWhy: ['name'],
+  mapFrom: ['city'],
+  mapWorldwide: ['host', 'network'],
   mapStations: ['numbers', 'n'],
   mapTotal: ['distance'],
   mapSource: ['month'],

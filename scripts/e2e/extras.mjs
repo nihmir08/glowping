@@ -81,6 +81,23 @@ await app.click('.zoom .button:last-child');
 ok('zooming can be undone', (await app.until(`document.querySelectorAll('.zoom .button').length === 2`, 1500)) !== null);
 ok('nothing of the earlier pictures shines through', (await app.until(`Math.abs(${painted} / ${once} - 1) < 0.01`, 1500)) !== null, `${once} / ${await app.js(painted)}`);
 
+// A large website: everything is close, and the map says why.
+await app.pretend({ close: null, stop: null, prefer: null, atlas: { created: null, size: 0 }, locate: [null, ...Array(5).fill(site('Frankfurt', 'DE', 50.11, 8.68, 'neighbor'))], start: { id: 2, host: 'www.example.com', ip: '203.0.113.6', v6: false, both: false, began: Date.now() } });
+await app.key('t', 84, 2);
+await app.until(`document.querySelector('h1')`, 1000);
+await app.type('www.example.com');
+await app.key('Enter', 13, 0, '\r');
+await app.until(`document.querySelector('.act')`, 1000);
+await sleep(200);
+const near = { ...table, rows: table.rows.map((row) => ({ ...row, loss: 0, best: 0.5 + row.nr / 5, average: 0.7 + row.nr / 5, samples: row.samples.map(Math.abs) })), stations: table.stations.map((station, i) => ({ ...station, mark: null, ...(i === 5 && { asn: 54113, network: 'Fastly' }) })) };
+await app.feed({ ...near, statement: { level: 'good', title: 'Alles in Ordnung', text: '' }, other: null, reference: null, next: null });
+const arrival = `document.querySelector('aside .end:last-child')?.innerText.replaceAll(/\\s+/g, ' ')`;
+ok('the map explains why a large website is next door', (await app.until(`${arrival}?.includes('Antwortet aus Frankfurt') && ${arrival}.includes('läuft bei Fastly')`, 2000)) !== null, await app.js(arrival));
+await sleep(300);
+await app.shot('map-near');
+await app.key('w', 87, 2);
+await sleep(200);
+
 // ---------------------------------------------------------------- Themes
 await app.key(',', 188, 2);
 await app.until(`document.querySelectorAll('select').length === 3`, 1000);
