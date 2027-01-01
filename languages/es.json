@@ -1,0 +1,495 @@
+{
+  "name": "Español",
+  "format": {
+    "decimal": ",",
+    "date": "{day}/{month}/{year}, {time}"
+  },
+  "ui": {
+    "back": "Atrás",
+    "minimize": "Minimizar",
+    "maximize": "Maximizar",
+    "restore": "Restaurar",
+    "close": "Cerrar",
+    "question": "¿Qué destino quieres comprobar?",
+    "target": "Destino",
+    "example": "Nombre o dirección IP, p. ej. github.com",
+    "start": "Iniciar",
+    "stop": "Detener",
+    "recent": "Destinos recientes",
+    "suggestions": "Para probar",
+    "remove": "Quitar de la lista",
+    "noLoss": "sin pérdida",
+    "percent": "{value} %",
+    "loss": "{percent} de pérdida",
+    "noAnswer": "Sin respuesta",
+    "notMeasured": "Aún sin resultado",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "silent": "No responde",
+    "harmless": "Inofensivo",
+    "harmlessWhy": "Este nodo responde pocas veces, pero lo reenvía todo. Hasta el destino no se pierde nada.",
+    "router": "Tu router",
+    "address": "Dirección",
+    "hostName": "Nombre",
+    "network": "Red",
+    "section": "Tramo",
+    "alsoHere": "También responde aquí",
+    "parts": {
+      "home": "Tu red doméstica",
+      "vpn": "Servidor VPN",
+      "provider": "Tu proveedor",
+      "exchange": "Punto de intercambio",
+      "transit": "En camino",
+      "target": "Destino"
+    },
+    "copyAddress": "Copiar dirección",
+    "copied": "Copiado",
+    "measureOnly": "Medir este nodo",
+    "comparison": "Comparación",
+    "comparisonWhy": "Mide también {name} para ver si un problema solo afecta a este destino",
+    "tooShort": [
+      "Detenido",
+      "La medición fue demasiado corta para dar un resultado."
+    ],
+    "waiting": [
+      "Aún midiendo",
+      ""
+    ],
+    "looking": [
+      "Buscando la dirección",
+      "Está tardando más de lo normal."
+    ],
+    "more": "Más",
+    "newTab": "Otro destino",
+    "closeTab": "Cerrar pestaña",
+    "untitled": "Nuevo destino",
+    "view": "Vista",
+    "views": {
+      "table": "Clásica",
+      "route": "Ruta",
+      "board": "Panel",
+      "map": "Mapamundi"
+    },
+    "mapStart": "Tu PC",
+    "mapStations": {
+      "one": "Nodo {numbers}",
+      "other": "Nodos {numbers}"
+    },
+    "mapTotal": "Distancia en línea recta entre los lugares: {distance}",
+    "mapFetch": "Encontrar más lugares",
+    "mapFetchWhy": "Descarga una sola vez unos 60 MB de datos de db-ip.com. Después todo se busca únicamente en tu PC.",
+    "mapTroubles": {
+      "offline": "No se puede acceder al sitio db-ip.com.",
+      "disk": "No se pudieron guardar los datos. ¿Hay espacio suficiente? Hacen falta unos 200 MB.",
+      "failed": "No ha funcionado. Inténtalo de nuevo en un momento."
+    },
+    "mapSource": "Lugares: DB-IP.com, {month}",
+    "mapVague": "Lugar incierto",
+    "mapVagueWhy": "El nombre del nodo no revela ningún lugar. Este dato procede de una base de datos, pero encaja con los tiempos de respuesta.",
+    "mapUnknown": {
+      "one": "Lugar desconocido",
+      "other": "{n} nodos, lugar desconocido"
+    },
+    "mapData": "Lugares para el mapamundi",
+    "mapDataWhy": "Datos de {month}, {size} MB en este PC",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "zoomFit": "Mostrar toda la ruta",
+    "update": "Actualizar",
+    "delete": "Eliminar",
+    "mini": "Miniventana",
+    "expand": "Volver a la ventana grande",
+    "add": "Añadir",
+    "ping": "Ping",
+    "responseTime": "Tiempo de respuesta",
+    "packetLost": "Paquete perdido",
+    "lossBegins": "La pérdida empieza aquí",
+    "rarely": "Responde pocas veces, pero lo reenvía todo",
+    "mostly": "Casi siempre entre {from} y {to} ms",
+    "zones": {
+      "home": [
+        "En casa",
+        "tu red"
+      ],
+      "vpn": [
+        "VPN",
+        "tu servidor VPN"
+      ],
+      "provider": [
+        "",
+        "tu proveedor"
+      ],
+      "exchange": [
+        "",
+        "punto de intercambio"
+      ],
+      "transit": [
+        "",
+        "en camino"
+      ],
+      "target": [
+        "",
+        "el destino"
+      ]
+    },
+    "targets": "{n} destinos",
+    "allFine": "Los {n} destinos responden sin problemas.",
+    "affected": "Afectado: {hosts}.",
+    "share": "Compartir",
+    "ctrl": "Ctrl",
+    "copyText": "Copiar como texto de WinMTR",
+    "copyPicture": "Copiar como imagen",
+    "saveAs": "Guardar como…",
+    "copiedNotice": "Copiado al portapapeles",
+    "savedNotice": "Guardado",
+    "failedNotice": "No ha funcionado",
+    "homeNetwork": "Red doméstica",
+    "history": "Historial",
+    "historyEmpty": "Aquí aparece cada medición que haya durado más de unos segundos.",
+    "historyNothing": "No hay ninguna medición que coincida.",
+    "search": "Buscar un destino",
+    "eraseAll": "Eliminar todo",
+    "eraseSure": "¿Eliminar todo de verdad?",
+    "erase": "Eliminar del historial",
+    "loadMore": "Mostrar anteriores",
+    "again": "Medir de nuevo",
+    "settings": "Configuración",
+    "background": "Segundo plano",
+    "keepMeasuring": "Seguir midiendo en segundo plano",
+    "keepMeasuringWhy": "Después de cerrar la ventana, Glowping sigue midiendo. Un icono junto al reloj la vuelve a abrir.",
+    "onTrouble": "Cuando hay problemas",
+    "notify": "Notificación de Windows",
+    "notifyWhy": "Cuando empieza un problema y cuando termina. No mientras Glowping esté en primer plano.",
+    "notifyOff": "Las notificaciones están desactivadas en Windows, así que no aparecerá nada.",
+    "openWindows": "Abrir configuración de Windows",
+    "discordWhy": "Los mismos mensajes en un canal. La dirección del webhook está allí, en «Editar canal», «Integraciones».",
+    "webhook": "Dirección del webhook",
+    "test": "Probar",
+    "discordSent": "Enviado. Echa un vistazo al canal.",
+    "discordTroubles": {
+      "address": "Esa no es una dirección de webhook de Discord.",
+      "gone": "Este webhook ya no existe.",
+      "busy": "Discord no acepta nada en este momento. Inténtalo de nuevo en un momento.",
+      "offline": "No se puede acceder a Discord.",
+      "failed": "No ha funcionado."
+    },
+    "general": "General",
+    "appearance": "Apariencia",
+    "mode": "Modo de color",
+    "modes": {
+      "dark": "Oscuro",
+      "light": "Claro"
+    },
+    "modeFixed": "Lo determina el tema elegido.",
+    "theme": "Tema",
+    "themeWhy": "Los temas propios son archivos CSS. Los cambios guardados se ven al instante.",
+    "themeWindows": "Windows",
+    "themesOwn": "Propios",
+    "openFolder": "Abrir carpeta",
+    "about": "Acerca de Glowping",
+    "version": "Versión {version}",
+    "outside": "Comprobar desde fuera",
+    "outsideWhy": "Servidores de varios países envían pings a {target}. Así ves si el problema está en el destino o en tu línea.",
+    "outsidePrivacy": "Para ello, el servicio gratuito globalping.io recibe la dirección del destino y, como cualquier sitio web, tu dirección IP.",
+    "outsideBusy": "Los servidores están midiendo, tardan unos diez segundos.",
+    "outsideTroubles": {
+      "offline": "No se puede acceder al servicio globalping.io.",
+      "busy": "No quedan comprobaciones para esta hora. Inténtalo más tarde.",
+      "private": "El destino está en una red privada. Nadie puede acceder a él desde fuera.",
+      "failed": "No ha funcionado. Inténtalo de nuevo en un momento."
+    },
+    "you": "Tú",
+    "noResult": "Sin resultado",
+    "loadTest": "Prueba de carga",
+    "loadWhy": "Descarga y sube datos lo más rápido posible mientras sigue midiendo el ping. Así ves si tu línea aún reacciona rápido cuando está ocupada.",
+    "loadPrivacy": "Dura unos 25 segundos y transfiere hasta 1 GB desde y hacia servidores de Cloudflare, según tu línea. No es adecuada para conexiones móviles con límite de datos.",
+    "loadParts": {
+      "idle": "En reposo",
+      "down": "Descarga",
+      "up": "Subida"
+    },
+    "loadTroubles": {
+      "offline": "No se puede acceder a los servidores de prueba de Cloudflare.",
+      "busy": "Los servidores de prueba no aceptan nada más en este momento. Inténtalo de nuevo en unos minutos.",
+      "failed": "No ha funcionado. Inténtalo de nuevo en un momento."
+    },
+    "cancel": "Cancelar",
+    "ports": "Probar un puerto",
+    "portsWhy": "Comprueba si un programa del destino responde en este puerto.",
+    "port": "Puerto",
+    "portExample": "p. ej. 443 o 80, 443",
+    "portInvalid": "Los puertos son números del 1 al 65535.",
+    "services": {
+      "21": "FTP",
+      "22": "SSH",
+      "25": "Correo",
+      "53": "DNS",
+      "80": "Web",
+      "443": "Web, cifrada",
+      "587": "Correo",
+      "993": "Correo",
+      "3306": "MySQL",
+      "3389": "Escritorio remoto",
+      "5432": "PostgreSQL",
+      "8006": "Proxmox",
+      "8080": "Web",
+      "25565": "Minecraft",
+      "27015": "Steam",
+      "30120": "FiveM"
+    },
+    "doors": {
+      "open": [
+        "Abierto",
+        ""
+      ],
+      "closed": [
+        "Cerrado",
+        "El equipo está ahí, pero ningún programa responde en este puerto."
+      ],
+      "silent": [
+        "Sin respuesta",
+        "Casi siempre un cortafuegos bloquea el puerto, o no hay nadie."
+      ]
+    },
+    "language": "Idioma",
+    "likeWindows": "Como Windows",
+    "durationSeconds": {
+      "one": "{n} segundo",
+      "other": "{n} segundos"
+    },
+    "durationMinutes": {
+      "one": "{n} minuto",
+      "other": "{n} minutos"
+    },
+    "durationHours": "{h} h {m} min",
+    "everySecond": "Mide cada segundo",
+    "stopped": "Detenido",
+    "minutes": "{time} minutos",
+    "lost": "Perdido",
+    "now": "ahora",
+    "secondsAgo": "hace {s} s",
+    "minutesAgo": "hace {m} min {s} s",
+    "wholeMinutesAgo": "hace {m} min",
+    "switchTo": "Medir por {v}",
+    "columns": [
+      "N.º",
+      "Nodo",
+      "Pérdida",
+      "Enviados",
+      "Recibidos",
+      "Mejor",
+      "Media",
+      "Peor",
+      "Último",
+      "Jitter",
+      "Historial"
+    ],
+    "columnHelp": [
+      "",
+      "",
+      "Porcentaje de paquetes sin respuesta",
+      "",
+      "",
+      "Tiempo de respuesta más corto, en milisegundos",
+      "Tiempo de respuesta medio, en milisegundos",
+      "Tiempo de respuesta más largo, en milisegundos",
+      "Último tiempo de respuesta, en milisegundos",
+      "Diferencia media entre una respuesta y la siguiente, en milisegundos",
+      "Tiempos de respuesta de los últimos minutos, paquetes perdidos como barras rojas"
+    ],
+    "troubles": {
+      "input": [
+        "Eso no parece un destino",
+        "Escribe un nombre como github.com o una dirección IP."
+      ],
+      "name": [
+        "Nombre no encontrado",
+        "Nadie conoce este nombre en este momento. Revisa cómo está escrito y tu conexión a Internet."
+      ]
+    },
+    "updates": "Buscar actualizaciones automáticamente",
+    "updatesWhy": "Al iniciar y después cada hora. No se instala nada hasta que tú lo digas.",
+    "updateLook": "Buscar actualizaciones",
+    "updateNone": "Tienes la versión más reciente.",
+    "updateReady": "Actualización",
+    "updateTitle": "Glowping {version} ya está aquí",
+    "updateText": "Tienes la versión {current}.",
+    "updateHint": "Después Glowping se reinicia solo. Las mediciones en curso terminan y quedan en el historial.",
+    "updateInstall": "Instalar ahora",
+    "updateLoading": "Descargando e instalando",
+    "updateTroubles": {
+      "offline": "No se puede acceder a GitHub en este momento. Inténtalo más tarde.",
+      "locked": "Glowping no puede escribir en su carpeta. Muévela a otro lugar.",
+      "failed": "No ha funcionado. Descarga la nueva versión desde GitHub."
+    },
+    "terminal": "Comando en el terminal",
+    "terminalWhy": "Medir con «glowping github.com» en cada terminal nuevo",
+    "licenses": "Licencias"
+  },
+  "core": {
+    "measuring": {
+      "title": "Aún midiendo",
+      "text": {
+        "one": "Falta {n} segundo para el resultado.",
+        "other": "Faltan {n} segundos para el resultado."
+      }
+    },
+    "fine": {
+      "title": "Todo en orden",
+      "text": "Sin pérdida de paquetes hasta {host}.",
+      "single": "Se perdieron algunos paquetes sueltos. Es normal y no se nota."
+    },
+    "recovered": {
+      "title": "Ahora mismo todo está en orden",
+      "text": "Desde el inicio se perdió el {loss} de los paquetes, pero casi ninguno en los últimos dos minutos."
+    },
+    "silent": {
+      "title": "{host} no responde a los pings",
+      "way": "El camino funciona hasta el nodo {nr}. Muchos servidores están configurados así a propósito.",
+      "near": "Puede que el dispositivo esté apagado o configurado así."
+    },
+    "gone": {
+      "title": "{host} ya no responde",
+      "until": "Los paquetes aún llegan hasta el nodo {nr}.",
+      "untilAt": "Los paquetes aún llegan hasta el nodo {nr} ({name})."
+    },
+    "noRouter": {
+      "title": "Tu router ya no responde",
+      "wifi": "No hay Wi-Fi o tiene fuertes interferencias.",
+      "cable": "Revisa el cable de red y si el router está encendido."
+    },
+    "noInternet": {
+      "title": "Sin Internet",
+      "text": "Más allá de tu router ya no llega nada. Casi siempre se debe a la línea o al proveedor.",
+      "vpn": "Más allá del servidor VPN ya no llega nada. Prueba con otra ubicación de VPN o sin VPN."
+    },
+    "noVpn": {
+      "title": "El servidor VPN ya no responde",
+      "text": "O se ha cortado la conexión VPN, o no tienes Internet."
+    },
+    "advice": {
+      "wifi": "Prueba más cerca del router o con un cable de red.",
+      "cable": "Revisa los cables de red y las tomas.",
+      "vpn": "Prueba sin VPN para ver si se debe a tu línea."
+    },
+    "loss": {
+      "somewhere": "Se pierde el {loss} de los paquetes",
+      "near": "Otros destinos también están afectados, así que lo más probable es que sea tu línea. Aún no se puede precisar más.",
+      "nearVpn": "Otros destinos también están afectados, así que lo más probable es que sea la VPN o tu línea. Aún no se puede precisar más.",
+      "unknown": "Aún no se puede decir dónde.",
+      "wifi": "El problema está en tu Wi-Fi",
+      "home": "El problema está en tu red doméstica",
+      "homeText": "Ya se pierden paquetes de camino al router, un {loss} en total.",
+      "vpn": "Se pierden paquetes de camino al servidor VPN",
+      "vpnText": "En total es un {loss}.",
+      "provider": "{name} pierde paquetes",
+      "ownProvider": "Tu proveedor pierde paquetes",
+      "exchange": "Se pierden paquetes en el punto de intercambio {name}",
+      "transit": "Se pierden paquetes en camino, en la red de {name}",
+      "target": "Se pierden paquetes en el destino",
+      "from": "{loss} de pérdida a partir del nodo {nr}.",
+      "homeFine": "Tu red doméstica está en orden.",
+      "providerFine": "Tu red doméstica y tu proveedor están en orden.",
+      "vpnFine": "Hasta el servidor VPN todo está en orden.",
+      "othersFine": "A otros destinos llegas sin pérdida.",
+      "othersLossy": "Otros destinos también están afectados.",
+      "better": "Por {version} llega todo."
+    },
+    "unsteady": {
+      "title": "Los tiempos de respuesta varían mucho",
+      "from": "Los tiempos de respuesta varían a partir de {name}",
+      "text": "Dan saltos de unos {by} ms. Se nota en juegos y llamadas.",
+      "wifi": "Tu Wi-Fi es inestable",
+      "home": "Tu red doméstica es inestable",
+      "homeText": "El tiempo de respuesta ya varía {by} ms hasta el router.",
+      "vpn": "La conexión VPN es inestable",
+      "vpnText": "El tiempo de respuesta ya varía {by} ms hasta el servidor VPN."
+    },
+    "offline": {
+      "title": "Sin conexión",
+      "text": "Este PC no llega a ninguna red en este momento. La medición continuará sola en cuanto vuelva."
+    },
+    "absent": {
+      "title": "No hay nadie en esta dirección",
+      "text": "La dirección pertenece a tu red, pero ningún dispositivo responde. Puede que esté apagado."
+    },
+    "refused": {
+      "title": "Destino inaccesible",
+      "text": "Un nodo informa de que desde allí no hay camino hasta el destino: {by}"
+    },
+    "lookBack": {
+      "text": {
+        "one": "Durante cerca de un minuto, a las {last}.",
+        "other": "Durante {n} minutos en total, la última vez a las {last}."
+      },
+      "shortTitle": "Demasiado corto para un resultado",
+      "short": "Se midieron menos de 20 segundos.",
+      "noLoss": "Sin pérdida de paquetes.",
+      "single": "Solo se perdieron algunos paquetes sueltos."
+    },
+    "load": {
+      "noneTitle": "Sin resultado",
+      "none": "Llegaron muy pocas respuestas.",
+      "goodTitle": "Tu línea sigue siendo rápida incluso con carga",
+      "good": "El ping sube como mucho {amount} ms. Los juegos y las llamadas funcionan a la vez sin problemas.",
+      "warnTitle": "Con carga, el ping sube notablemente",
+      "warn": "Se nota en juegos rápidos mientras alguien descarga algo.",
+      "badTitle": "Con carga, el ping se dispara",
+      "bad": "Entonces las llamadas y los juegos van a tirones. Suele ayudar configurar prioridades en el router o limitar las transferencias grandes.",
+      "down": "Durante la descarga sube {amount} ms.",
+      "up": "Durante la subida sube {amount} ms.",
+      "lost": "Mientras tanto se pierde el {loss} de los paquetes."
+    },
+    "outside": {
+      "noneTitle": "Sin resultado",
+      "none": "Los servidores no respondieron. Inténtalo de nuevo en un momento.",
+      "silentTitle": "El destino no responde a los pings de nadie",
+      "silent": "Así que no es cosa tuya. Muchos servidores están configurados así a propósito.",
+      "onlyYouTitle": "Desde fuera el destino no responde",
+      "onlyYou": "Al parecer solo responde a los pings de algunas redes. Por tu lado todo está en orden.",
+      "deadTitle": "Tampoco se llega al destino desde fuera",
+      "dead": "El problema está en el destino, no en tu línea.",
+      "lossyTitle": "También desde fuera se pierden paquetes",
+      "lossy": "{some} de {all} lugares están afectados. El problema está, por tanto, en el destino o justo antes, no en tu línea.",
+      "blockedTitle": "El destino responde, pero no a ti",
+      "blocked": "Algo entre tú y el destino impide la respuesta, por ejemplo un cortafuegos, una VPN o tu proveedor.",
+      "fineTitle": "También desde fuera todo está en orden",
+      "fine": "{some} de {all} lugares llegan al destino sin pérdida.",
+      "yoursTitle": "Desde fuera el destino está en orden",
+      "yours": "{some} de {all} lugares llegan a él sin pérdida. El problema está, por tanto, en tu lado o en el camino entre tú y el destino.",
+      "except": "Solo se pierden paquetes desde {places}."
+    },
+    "news": {
+      "since": "{hosts}, desde las {since}.",
+      "overTitle": "Todo vuelve a estar en orden",
+      "over": "{hosts}: {title}, de {since} a {until}."
+    },
+    "background": {
+      "title": "Glowping sigue midiendo",
+      "text": "Un clic en el icono junto al reloj lo vuelve a abrir.",
+      "open": "Abrir",
+      "quit": "Salir"
+    },
+    "discord": {
+      "title": "Glowping está conectado",
+      "text": "Aquí aparece un mensaje cuando empieza un problema y cuando termina."
+    },
+    "file": {
+      "page": "Página web",
+      "columns": [
+        "N.º",
+        "Nombre",
+        "Dirección",
+        "Red",
+        "Pérdida en %",
+        "Enviados",
+        "Recibidos",
+        "Mejor",
+        "Media",
+        "Peor",
+        "Último",
+        "Jitter"
+      ]
+    }
+  }
+}

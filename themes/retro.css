@@ -1,0 +1,78 @@
+/* name: Retro
+ * mode: light
+ *
+ * As if it were 1999. Goes beyond colors and changes shapes as well.
+ */
+:root {
+  --font: Tahoma, 'MS Sans Serif', sans-serif;
+  --font-display: Tahoma, 'MS Sans Serif', sans-serif;
+  --font-size: 13px;
+  --font-size-small: 11px;
+  --radius-control: 0;
+  --radius-card: 0;
+  --radius-flyout: 0;
+  --titlebar-height: 32px;
+  --row-height: 28px;
+  --accent: #000080;
+  --on-accent: #fff;
+  --window: #c0c0c0;
+  --window-solid: #c0c0c0;
+  --card: #fff;
+  --card-hover: #e8e8ff;
+  --card-border: #808080;
+  --control: #c0c0c0;
+  --control-hover: #cacaca;
+  --field: #fff;
+  --flyout: #c0c0c0;
+  --subtle: #d8d8f0;
+  --divider: #c0c0c0;
+  --text: #000;
+  --text-secondary: #222;
+  --text-tertiary: #555;
+  --good: #008000;
+  --warn: #805000;
+  --bad: #c00000;
+  --warn-background: #ffffc0;
+  --bad-background: #ffd0d0;
+  --chart-loss: #e00000;
+  --map-sea: #a8c8e8;
+  --map-land: #b8d8a8;
+  --map-border: #608060;
+  --map-text: #405840;
+}
+
+header {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #fff;
+  --subtle: rgba(255, 255, 255, 0.2);
+  --accent: #fff;
+  --text-tertiary: #c0c0c0;
+}
+
+.tab.chosen {
+  background: #c0c0c0;
+  color: #000;
+}
+
+.button,
+.button.primary {
+  border: 2px outset #fff;
+  background: #c0c0c0;
+  color: #000;
+}
+
+.button:active {
+  border-style: inset;
+}
+
+.card,
+.field,
+.input,
+.info {
+  border: 2px inset #fff;
+}
+
+.flyout,
+dialog {
+  border: 2px outset #fff;
+}

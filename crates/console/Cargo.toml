@@ -1,0 +1,6 @@
+[package]
+name = "glowping-console"
+description = "Lets consoles wait for the command line of Glowping"
+version.workspace = true
+edition.workspace = true
+license.workspace = true

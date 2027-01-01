@@ -1,0 +1,13 @@
+/* name: Midnight
+ * mode: dark
+ *
+ * Shows how little is necessary: pure black for OLED screens, everything else stays as in Windows.
+ */
+:root {
+  --window: #000;
+  --window-solid: #000;
+  --card: #0c0c0c;
+  --card-border: #1f1f1f;
+  --flyout: #141414;
+  --flyout-border: #2a2a2a;
+}

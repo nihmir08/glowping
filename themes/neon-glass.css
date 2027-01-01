@@ -1,0 +1,55 @@
+/* name: Neon Glass
+ * mode: dark
+ */
+:root {
+  --font: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Segoe UI Variable Display', 'Segoe UI', sans-serif;
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-flyout: 14px;
+  --accent: #8b7cff;
+  --on-accent: #0e0a24;
+  --window:
+    radial-gradient(900px 480px at 4% -14%, rgba(139, 124, 255, 0.26), transparent 62%), radial-gradient(760px 520px at 104% 112%, rgba(255, 46, 99, 0.12), transparent 60%),
+    radial-gradient(620px 420px at 74% -10%, rgba(0, 200, 255, 0.1), transparent 60%), #07070c;
+  --window-solid: #0d0d15;
+  --card: rgba(255, 255, 255, 0.035);
+  --card-hover: rgba(255, 255, 255, 0.07);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --control: rgba(255, 255, 255, 0.05);
+  --control-hover: rgba(255, 255, 255, 0.1);
+  --control-border: rgba(255, 255, 255, 0.14);
+  --control-border-top: rgba(255, 255, 255, 0.14);
+  --control-border-bottom: rgba(255, 255, 255, 0.14);
+  --field: rgba(255, 255, 255, 0.04);
+  --field-focus: rgba(139, 124, 255, 0.1);
+  --field-underline: rgba(255, 255, 255, 0.18);
+  --flyout: #15151f;
+  --flyout-border: rgba(255, 255, 255, 0.14);
+  --shadow: rgba(0, 0, 0, 0.6);
+  --text: #f3f3f8;
+  --text-secondary: #b4b4c8;
+  --text-tertiary: #8b8ba3;
+  --good: #3ecf8e;
+  --warn: #f5b83d;
+  --bad: #ff7683;
+  --warn-background: rgba(245, 184, 61, 0.1);
+  --bad-background: rgba(255, 93, 108, 0.12);
+  --chart-loss: #ff5d6c;
+  --map-sea: transparent;
+  --map-land: rgba(139, 124, 255, 0.15);
+  --map-border: rgba(139, 124, 255, 0.34);
+  --map-text: rgba(200, 192, 255, 0.5);
+}
+
+.button.primary {
+  box-shadow: 0 0 22px rgba(139, 124, 255, 0.45);
+}
+
+.dot {
+  box-shadow: 0 0 8px var(--state, transparent);
+}
+
+canvas {
+  filter: drop-shadow(0 0 5px rgba(139, 124, 255, 0.45));
+}

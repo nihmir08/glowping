@@ -1,0 +1,495 @@
+{
+  "name": "Türkçe",
+  "format": {
+    "decimal": ",",
+    "date": "{day}.{month}.{year}, {time}"
+  },
+  "ui": {
+    "back": "Geri",
+    "minimize": "Simge durumuna küçült",
+    "maximize": "Ekranı kapla",
+    "restore": "Önceki boyut",
+    "close": "Kapat",
+    "question": "Hangi hedefi kontrol etmek istiyorsunuz?",
+    "target": "Hedef",
+    "example": "Ad veya IP adresi, ör. github.com",
+    "start": "Başlat",
+    "stop": "Durdur",
+    "recent": "Son hedefler",
+    "suggestions": "Denemek için",
+    "remove": "Listeden kaldır",
+    "noLoss": "kayıp yok",
+    "percent": "%{value}",
+    "loss": "{percent} kayıp",
+    "noAnswer": "Yanıt yok",
+    "notMeasured": "Henüz sonuç yok",
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "silent": "Yanıt vermiyor",
+    "harmless": "Zararsız",
+    "harmlessWhy": "Bu durak nadiren yanıt verir ama her şeyi iletir. Hedefe kadar hiçbir şey kaybolmaz.",
+    "router": "Yönlendiriciniz",
+    "address": "Adres",
+    "hostName": "Ad",
+    "network": "Ağ",
+    "section": "Bölüm",
+    "alsoHere": "Burada da yanıt veriyor",
+    "parts": {
+      "home": "Ev ağınız",
+      "vpn": "VPN sunucusu",
+      "provider": "Sağlayıcınız",
+      "exchange": "İnternet değişim noktası",
+      "transit": "Yolda",
+      "target": "Hedef"
+    },
+    "copyAddress": "Adresi kopyala",
+    "copied": "Kopyalandı",
+    "measureOnly": "Bu durağı ölç",
+    "comparison": "Karşılaştırma",
+    "comparisonWhy": "Bir sorunun yalnızca bu hedefi etkileyip etkilemediğini görmek için {name} da ölçülür",
+    "tooShort": [
+      "Durduruldu",
+      "Ölçüm, sonuç için çok kısaydı."
+    ],
+    "waiting": [
+      "Ölçülüyor",
+      ""
+    ],
+    "looking": [
+      "Adres aranıyor",
+      "Bu, her zamankinden uzun sürüyor."
+    ],
+    "more": "Diğer",
+    "newTab": "Başka hedef",
+    "closeTab": "Sekmeyi kapat",
+    "untitled": "Yeni hedef",
+    "view": "Görünüm",
+    "views": {
+      "table": "Klasik",
+      "route": "Güzergâh",
+      "board": "Kontrol paneli",
+      "map": "Dünya haritası"
+    },
+    "mapStart": "Bilgisayarınız",
+    "mapStations": {
+      "one": "Durak {numbers}",
+      "other": "Duraklar {numbers}"
+    },
+    "mapTotal": "Yerler arası kuş uçuşu mesafe: {distance}",
+    "mapFetch": "Daha fazla yer bul",
+    "mapFetchWhy": "db-ip.com adresinden bir kereliğine yaklaşık 60 MB veri indirir. Sonrasında her şey yalnızca bilgisayarınızda aranır.",
+    "mapTroubles": {
+      "offline": "db-ip.com sitesine ulaşılamıyor.",
+      "disk": "Veriler kaydedilemedi. Yeterli alan var mı? Yaklaşık 200 MB gerekiyor.",
+      "failed": "Olmadı. Birazdan yeniden deneyin."
+    },
+    "mapSource": "Yerler: DB-IP.com, {month}",
+    "mapVague": "Yer kesin değil",
+    "mapVagueWhy": "Durağın adı bir yer belirtmiyor. Bu bilgi bir veritabanından geliyor ama yanıt süreleriyle uyuşuyor.",
+    "mapUnknown": {
+      "one": "Yer bilinmiyor",
+      "other": "{n} durak, yer bilinmiyor"
+    },
+    "mapData": "Dünya haritası için yerler",
+    "mapDataWhy": "{month} verileri, bu bilgisayarda {size} MB",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "zoomFit": "Tüm yolu göster",
+    "update": "Yenile",
+    "delete": "Sil",
+    "mini": "Mini pencere",
+    "expand": "Büyük pencereye dön",
+    "add": "Ekle",
+    "ping": "Ping",
+    "responseTime": "Yanıt süresi",
+    "packetLost": "Kayıp paket",
+    "lossBegins": "Kayıp burada başlıyor",
+    "rarely": "Nadiren yanıt verir ama her şeyi iletir",
+    "mostly": "Çoğunlukla {from}–{to} ms",
+    "zones": {
+      "home": [
+        "Ev",
+        "ağınız"
+      ],
+      "vpn": [
+        "VPN",
+        "VPN sunucunuz"
+      ],
+      "provider": [
+        "",
+        "sağlayıcınız"
+      ],
+      "exchange": [
+        "",
+        "internet değişim noktası"
+      ],
+      "transit": [
+        "",
+        "yolda"
+      ],
+      "target": [
+        "",
+        "hedef"
+      ]
+    },
+    "targets": "{n} hedef",
+    "allFine": "{n} hedefin tümüne sorunsuz ulaşılıyor.",
+    "affected": "Etkilenen: {hosts}.",
+    "share": "Paylaş",
+    "ctrl": "Ctrl",
+    "copyText": "WinMTR metni olarak kopyala",
+    "copyPicture": "Resim olarak kopyala",
+    "saveAs": "Farklı kaydet…",
+    "copiedNotice": "Panoya kopyalandı",
+    "savedNotice": "Kaydedildi",
+    "failedNotice": "Olmadı",
+    "homeNetwork": "Ev ağı",
+    "history": "Geçmiş",
+    "historyEmpty": "Birkaç saniyeden uzun süren her ölçüm burada görünür.",
+    "historyNothing": "Buna uyan bir ölçüm yok.",
+    "search": "Hedef ara",
+    "eraseAll": "Tümünü sil",
+    "eraseSure": "Gerçekten her şey silinsin mi?",
+    "erase": "Geçmişten sil",
+    "loadMore": "Daha eskileri göster",
+    "again": "Yeniden ölç",
+    "settings": "Ayarlar",
+    "background": "Arka plan",
+    "keepMeasuring": "Arka planda ölçmeye devam et",
+    "keepMeasuringWhy": "Pencere kapandıktan sonra Glowping ölçmeye devam eder. Saatin yanındaki simge pencereyi yeniden açar.",
+    "onTrouble": "Sorun olduğunda",
+    "notify": "Windows bildirimi",
+    "notifyWhy": "Bir sorun başladığında ve bittiğinde. Glowping ön plandayken gösterilmez.",
+    "notifyOff": "Windows’ta bildirimler kapalı, bu yüzden hiçbir şey görünmeyecek.",
+    "openWindows": "Windows ayarlarını aç",
+    "discordWhy": "Aynı iletiler bir kanalda. Webhook adresini orada “Kanalı Düzenle”, “Entegrasyonlar” altında bulursunuz.",
+    "webhook": "Webhook adresi",
+    "test": "Dene",
+    "discordSent": "Gönderildi. Kanala bir göz atın.",
+    "discordTroubles": {
+      "address": "Bu bir Discord webhook adresi değil.",
+      "gone": "Bu webhook artık yok.",
+      "busy": "Discord şu anda hiçbir şey kabul etmiyor. Birazdan yeniden deneyin.",
+      "offline": "Discord’a ulaşılamıyor.",
+      "failed": "Olmadı."
+    },
+    "general": "Genel",
+    "appearance": "Görünüş",
+    "mode": "Renk modu",
+    "modes": {
+      "dark": "Koyu",
+      "light": "Açık"
+    },
+    "modeFixed": "Seçilen tema tarafından belirlenir.",
+    "theme": "Tema",
+    "themeWhy": "Kendi temalarınız CSS dosyalarıdır. Kaydedilen değişiklikler hemen görünür.",
+    "themeWindows": "Windows",
+    "themesOwn": "Kendi temalarım",
+    "openFolder": "Klasörü aç",
+    "about": "Glowping hakkında",
+    "version": "Sürüm {version}",
+    "outside": "Dışarıdan kontrol et",
+    "outsideWhy": "Birkaç ülkedeki sunucular {target} hedefine ping atar. Böylece sorunun hedefte mi yoksa hattınızda mı olduğunu görürsünüz.",
+    "outsidePrivacy": "Bunun için ücretsiz globalping.io hizmeti hedefin adresini ve her web sitesi gibi IP adresinizi öğrenir.",
+    "outsideBusy": "Sunucular ölçüyor, yaklaşık on saniye sürer.",
+    "outsideTroubles": {
+      "offline": "globalping.io hizmetine ulaşılamıyor.",
+      "busy": "Bu saat için kontrol hakkı kalmadı. Daha sonra yeniden deneyin.",
+      "private": "Hedef özel bir ağda. Dışarıdan kimse ona ulaşamaz.",
+      "failed": "Olmadı. Birazdan yeniden deneyin."
+    },
+    "you": "Siz",
+    "noResult": "Sonuç yok",
+    "loadTest": "Yük testi",
+    "loadWhy": "Olabildiğince hızlı indirir ve yükler, bu sırada pingi ölçmeyi sürdürür. Böylece hattınızın meşgulken de hızlı tepki verip vermediğini görürsünüz.",
+    "loadPrivacy": "Yaklaşık 25 saniye sürer ve hattınıza göre Cloudflare sunucularıyla 1 GB’a kadar veri aktarır. Veri sınırı olan mobil bağlantılar için uygun değildir.",
+    "loadParts": {
+      "idle": "Boşta",
+      "down": "İndirme",
+      "up": "Yükleme"
+    },
+    "loadTroubles": {
+      "offline": "Cloudflare test sunucularına ulaşılamıyor.",
+      "busy": "Test sunucuları şu anda daha fazlasını kabul etmiyor. Birkaç dakika sonra yeniden deneyin.",
+      "failed": "Olmadı. Birazdan yeniden deneyin."
+    },
+    "cancel": "İptal",
+    "ports": "Port test et",
+    "portsWhy": "Hedefte bu portta bir programın yanıt verip vermediğini kontrol eder.",
+    "port": "Port",
+    "portExample": "ör. 443 veya 80, 443",
+    "portInvalid": "Portlar 1 ile 65535 arasındaki sayılardır.",
+    "services": {
+      "21": "FTP",
+      "22": "SSH",
+      "25": "E-posta",
+      "53": "DNS",
+      "80": "Web",
+      "443": "Web, şifreli",
+      "587": "E-posta",
+      "993": "E-posta",
+      "3306": "MySQL",
+      "3389": "Uzak masaüstü",
+      "5432": "PostgreSQL",
+      "8006": "Proxmox",
+      "8080": "Web",
+      "25565": "Minecraft",
+      "27015": "Steam",
+      "30120": "FiveM"
+    },
+    "doors": {
+      "open": [
+        "Açık",
+        ""
+      ],
+      "closed": [
+        "Kapalı",
+        "Bilgisayar orada ama bu portta hiçbir program yanıt vermiyor."
+      ],
+      "silent": [
+        "Yanıt yok",
+        "Çoğunlukla bir güvenlik duvarı portu engeller ya da orada kimse yoktur."
+      ]
+    },
+    "language": "Dil",
+    "likeWindows": "Windows gibi",
+    "durationSeconds": {
+      "one": "{n} saniye",
+      "other": "{n} saniye"
+    },
+    "durationMinutes": {
+      "one": "{n} dakika",
+      "other": "{n} dakika"
+    },
+    "durationHours": "{h} sa {m} dk",
+    "everySecond": "Her saniye ölçüyor",
+    "stopped": "Durduruldu",
+    "minutes": "{time} dakika",
+    "lost": "Kayıp",
+    "now": "şimdi",
+    "secondsAgo": "{s} sn önce",
+    "minutesAgo": "{m} dk {s} sn önce",
+    "wholeMinutesAgo": "{m} dk önce",
+    "switchTo": "{v} üzerinden ölç",
+    "columns": [
+      "No",
+      "Durak",
+      "Kayıp",
+      "Giden",
+      "Gelen",
+      "En iyi",
+      "Ortalama",
+      "En kötü",
+      "Son",
+      "Dalgalanma",
+      "Geçmiş"
+    ],
+    "columnHelp": [
+      "",
+      "",
+      "Yanıtsız kalan paketlerin oranı",
+      "Gönderilen paketler",
+      "Yanıtlanan paketler",
+      "En kısa yanıt süresi, milisaniye",
+      "Ortalama yanıt süresi, milisaniye",
+      "En uzun yanıt süresi, milisaniye",
+      "Son yanıt süresi, milisaniye",
+      "Bir yanıt ile sonraki arasındaki ortalama fark, milisaniye",
+      "Son dakikaların yanıt süreleri, kayıp paketler kırmızı çizgi olarak"
+    ],
+    "troubles": {
+      "input": [
+        "Bu bir hedefe benzemiyor",
+        "github.com gibi bir ad veya bir IP adresi girin."
+      ],
+      "name": [
+        "Ad bulunamadı",
+        "Bu adı şu anda kimse bilmiyor. Yazımını ve internet bağlantınızı kontrol edin."
+      ]
+    },
+    "updates": "Güncellemeleri otomatik ara",
+    "updatesWhy": "Başlangıçta ve sonra her saat. Siz söylemeden hiçbir şey yüklenmez.",
+    "updateLook": "Güncellemeleri ara",
+    "updateNone": "En yeni sürümü kullanıyorsunuz.",
+    "updateReady": "Güncelleme",
+    "updateTitle": "Glowping {version} çıktı",
+    "updateText": "Sizdeki sürüm: {current}.",
+    "updateHint": "Glowping ardından kendiliğinden yeniden başlar. Süren ölçümler sona erer ve geçmişte kalır.",
+    "updateInstall": "Şimdi yükle",
+    "updateLoading": "İndiriliyor ve yükleniyor",
+    "updateTroubles": {
+      "offline": "GitHub’a şu anda ulaşılamıyor. Daha sonra yeniden deneyin.",
+      "locked": "Glowping kendi klasörüne yazamıyor. Klasörü başka bir yere taşıyın.",
+      "failed": "Olmadı. Yeni sürümü GitHub’dan indirin."
+    },
+    "terminal": "Terminalde komut",
+    "terminalWhy": "Her yeni terminalde “glowping github.com” ile ölçün",
+    "licenses": "Lisanslar"
+  },
+  "core": {
+    "measuring": {
+      "title": "Ölçülüyor",
+      "text": {
+        "one": "Sonuca {n} saniye kaldı.",
+        "other": "Sonuca {n} saniye kaldı."
+      }
+    },
+    "fine": {
+      "title": "Her şey yolunda",
+      "text": "{host} hedefine kadar paket kaybı yok.",
+      "single": "Tek tük paketler kayboldu. Bu normaldir ve fark edilmez."
+    },
+    "recovered": {
+      "title": "Şu anda her şey yolunda",
+      "text": "Başlangıçtan beri paket kaybı {loss}, ancak son iki dakikada neredeyse hiç kayıp yok."
+    },
+    "silent": {
+      "title": "{host} pinge yanıt vermiyor",
+      "way": "Oraya giden yol {nr}. durağa kadar çalışıyor. Birçok sunucu bilerek böyle ayarlanmıştır.",
+      "near": "Cihaz kapalı olabilir ya da böyle ayarlanmıştır."
+    },
+    "gone": {
+      "title": "{host} artık yanıt vermiyor",
+      "until": "Paketler {nr}. durağa kadar hâlâ ulaşıyor.",
+      "untilAt": "Paketler {nr}. durağa ({name}) kadar hâlâ ulaşıyor."
+    },
+    "noRouter": {
+      "title": "Yönlendiriciniz artık yanıt vermiyor",
+      "wifi": "Wi-Fi kesildi ya da çok bozuk.",
+      "cable": "Ağ kablosunu ve yönlendiricinin çalışıp çalışmadığını kontrol edin."
+    },
+    "noInternet": {
+      "title": "İnternet yok",
+      "text": "Yönlendiricinizden öteye hiçbir şey ulaşmıyor. Bu çoğunlukla hattan ya da sağlayıcıdan kaynaklanır.",
+      "vpn": "VPN sunucusundan öteye hiçbir şey ulaşmıyor. Başka bir VPN konumu deneyin ya da VPN’siz bağlanın."
+    },
+    "noVpn": {
+      "title": "VPN sunucusu artık yanıt vermiyor",
+      "text": "Ya VPN bağlantısı koptu ya da internetiniz yok."
+    },
+    "advice": {
+      "wifi": "Yönlendiriciye daha yakın bir yerde ya da ağ kablosuyla deneyin.",
+      "cable": "Ağ kablolarını ve bağlantı noktalarını kontrol edin.",
+      "vpn": "Sorunun hattınızdan kaynaklanıp kaynaklanmadığını görmek için VPN’siz deneyin."
+    },
+    "loss": {
+      "somewhere": "Paket kaybı var: {loss}",
+      "near": "Başka hedefler de etkileniyor, yani sorun büyük olasılıkla hattınızda. Şimdilik daha kesin bir şey söylenemiyor.",
+      "nearVpn": "Başka hedefler de etkileniyor, yani sorun büyük olasılıkla VPN’de ya da hattınızda. Şimdilik daha kesin bir şey söylenemiyor.",
+      "unknown": "Tam olarak nerede olduğu henüz söylenemiyor.",
+      "wifi": "Sorun Wi-Fi ağınızda",
+      "home": "Sorun ev ağınızda",
+      "homeText": "Paketler daha yönlendiriciye giderken kayboluyor, toplam {loss}.",
+      "vpn": "Paketler VPN sunucusuna giderken kayboluyor",
+      "vpnText": "Toplam kayıp {loss}.",
+      "provider": "{name} paket kaybediyor",
+      "ownProvider": "Sağlayıcınız paket kaybediyor",
+      "exchange": "Paketler {name} değişim noktasında kayboluyor",
+      "transit": "Paketler yolda, {name} ağında kayboluyor",
+      "target": "Paketler hedefte kayboluyor",
+      "from": "{nr}. duraktan itibaren {loss} kayıp.",
+      "homeFine": "Ev ağınız sorunsuz.",
+      "providerFine": "Ev ağınız ve sağlayıcınız sorunsuz.",
+      "vpnFine": "VPN sunucusuna kadar her şey yolunda.",
+      "othersFine": "Başka hedeflere kayıpsız ulaşıyorsunuz.",
+      "othersLossy": "Başka hedefler de etkileniyor.",
+      "better": "{version} üzerinden her şey ulaşıyor."
+    },
+    "unsteady": {
+      "title": "Yanıt süreleri çok dalgalanıyor",
+      "from": "Yanıt süreleri {name} ağından itibaren dalgalanıyor",
+      "text": "Yaklaşık {by} ms oynuyor. Oyunlarda ve aramalarda fark edilir.",
+      "wifi": "Wi-Fi ağınız kararsız",
+      "home": "Ev ağınız kararsız",
+      "homeText": "Yanıt süresi daha yönlendiriciye kadar {by} ms dalgalanıyor.",
+      "vpn": "VPN bağlantısı kararsız",
+      "vpnText": "Yanıt süresi daha VPN sunucusuna kadar {by} ms dalgalanıyor."
+    },
+    "offline": {
+      "title": "Bağlantı yok",
+      "text": "Bu bilgisayar şu anda hiçbir ağa ulaşamıyor. Ağ geri gelir gelmez ölçüm kendiliğinden sürer."
+    },
+    "absent": {
+      "title": "Bu adreste kimse yok",
+      "text": "Adres ağınıza ait ama hiçbir cihaz yanıt vermiyor. Kapalı olabilir."
+    },
+    "refused": {
+      "title": "Hedefe ulaşılamıyor",
+      "text": "Bir durak, oradan hedefe giden bir yol olmadığını bildiriyor: {by}"
+    },
+    "lookBack": {
+      "text": {
+        "one": "Yaklaşık bir dakika boyunca, saat {last}.",
+        "other": "Toplam {n} dakika boyunca, en son saat {last}."
+      },
+      "shortTitle": "Sonuç için çok kısa",
+      "short": "20 saniyeden az ölçüldü.",
+      "noLoss": "Paket kaybı yok.",
+      "single": "Yalnızca tek tük paketler kayboldu."
+    },
+    "load": {
+      "noneTitle": "Sonuç yok",
+      "none": "Çok az yanıt geldi.",
+      "goodTitle": "Hattınız yük altında da hızlı kalıyor",
+      "good": "Ping en fazla {amount} ms yükseliyor. Oyunlar ve aramalar aynı anda sorunsuz çalışır.",
+      "warnTitle": "Yük altında ping belirgin biçimde yükseliyor",
+      "warn": "Başka biri bir şey indirirken hızlı oyunlarda fark edilir.",
+      "badTitle": "Yük altında ping çok yükseliyor",
+      "bad": "O zaman aramalar ve oyunlar takılır. Yönlendiricide önceliklendirme ayarlamak ya da büyük aktarımları sınırlamak çoğu zaman yardımcı olur.",
+      "down": "İndirme sırasında {amount} ms yükseliyor.",
+      "up": "Yükleme sırasında {amount} ms yükseliyor.",
+      "lost": "Bu sırada paket kaybı {loss}."
+    },
+    "outside": {
+      "noneTitle": "Sonuç yok",
+      "none": "Sunucular yanıt vermedi. Birazdan yeniden deneyin.",
+      "silentTitle": "Hedef hiç kimsenin pingine yanıt vermiyor",
+      "silent": "Yani sorun sizde değil. Birçok sunucu bilerek böyle ayarlanmıştır.",
+      "onlyYouTitle": "Hedef dışarıdan yanıt vermiyor",
+      "onlyYou": "Anlaşılan yalnızca bazı ağlardan gelen pinglere yanıt veriyor. Sizin tarafınızda her şey yolunda.",
+      "deadTitle": "Hedefe dışarıdan da ulaşılamıyor",
+      "dead": "Sorun hedefte, hattınızda değil.",
+      "lossyTitle": "Dışarıdan da paketler kayboluyor",
+      "lossy": "{all} konumun {some} tanesi etkileniyor. Yani sorun hedefte ya da hemen öncesinde, hattınızda değil.",
+      "blockedTitle": "Hedef yanıt veriyor, yalnızca size değil",
+      "blocked": "Sizinle hedef arasında bir şey yanıtı engelliyor, örneğin bir güvenlik duvarı, bir VPN ya da sağlayıcınız.",
+      "fineTitle": "Dışarıdan da her şey yolunda",
+      "fine": "{all} konumun {some} tanesi hedefe kayıpsız ulaşıyor.",
+      "yoursTitle": "Dışarıdan bakıldığında hedef sorunsuz",
+      "yours": "{all} konumun {some} tanesi ona kayıpsız ulaşıyor. Yani sorun sizin tarafınızda ya da sizden oraya giden yolda.",
+      "except": "Yalnızca şuradan paketler kayboluyor: {places}."
+    },
+    "news": {
+      "since": "{hosts}, saat {since} itibarıyla.",
+      "overTitle": "Her şey yeniden yolunda",
+      "over": "{hosts}: {title}, saat {since}–{until}."
+    },
+    "background": {
+      "title": "Glowping ölçmeye devam ediyor",
+      "text": "Saatin yanındaki simgeye tıklamak pencereyi yeniden açar.",
+      "open": "Aç",
+      "quit": "Çık"
+    },
+    "discord": {
+      "title": "Glowping bağlandı",
+      "text": "Bir sorun başladığında ve bittiğinde burada bir ileti görünür."
+    },
+    "file": {
+      "page": "Web sayfası",
+      "columns": [
+        "No",
+        "Ad",
+        "Adres",
+        "Ağ",
+        "Kayıp (%)",
+        "Giden",
+        "Gelen",
+        "En iyi",
+        "Ortalama",
+        "En kötü",
+        "Son",
+        "Dalgalanma"
+      ]
+    }
+  }
+}

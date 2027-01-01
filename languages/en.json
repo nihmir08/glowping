@@ -1,0 +1,495 @@
+{
+  "name": "English",
+  "format": {
+    "decimal": ".",
+    "date": "{year}-{month}-{day}, {time}"
+  },
+  "ui": {
+    "back": "Back",
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore",
+    "close": "Close",
+    "question": "Which target do you want to check?",
+    "target": "Target",
+    "example": "Name or IP address, e.g. github.com",
+    "start": "Start",
+    "stop": "Stop",
+    "recent": "Recent targets",
+    "suggestions": "To try it out",
+    "remove": "Remove from the list",
+    "noLoss": "no loss",
+    "percent": "{value}%",
+    "loss": "{percent} loss",
+    "noAnswer": "No answer",
+    "notMeasured": "No result yet",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "silent": "Does not answer",
+    "harmless": "Harmless",
+    "harmlessWhy": "This station rarely answers but forwards everything. Nothing gets lost on the way to the target.",
+    "router": "Your router",
+    "address": "Address",
+    "hostName": "Name",
+    "network": "Network",
+    "section": "Section",
+    "alsoHere": "Also answers here",
+    "parts": {
+      "home": "Your home network",
+      "vpn": "VPN server",
+      "provider": "Your provider",
+      "exchange": "Internet exchange",
+      "transit": "On the way",
+      "target": "Target"
+    },
+    "copyAddress": "Copy address",
+    "copied": "Copied",
+    "measureOnly": "Measure this station",
+    "comparison": "Comparison",
+    "comparisonWhy": "Also measures {name} to see whether a problem only concerns this target",
+    "tooShort": [
+      "Stopped",
+      "The measurement was too short for a result."
+    ],
+    "waiting": [
+      "Still measuring",
+      ""
+    ],
+    "looking": [
+      "Looking up the address",
+      "This takes longer than usual."
+    ],
+    "more": "More",
+    "newTab": "Another target",
+    "closeTab": "Close tab",
+    "untitled": "New target",
+    "view": "View",
+    "views": {
+      "table": "Classic",
+      "route": "Route",
+      "board": "Dashboard",
+      "map": "World map"
+    },
+    "mapStart": "Your PC",
+    "mapStations": {
+      "one": "Station {numbers}",
+      "other": "Stations {numbers}"
+    },
+    "mapTotal": "Between the places, as the crow flies: {distance}",
+    "mapFetch": "Find more places",
+    "mapFetchWhy": "Fetches about 60 MB of data from db-ip.com once. After that everything is looked up on your PC only.",
+    "mapTroubles": {
+      "offline": "The website db-ip.com cannot be reached.",
+      "disk": "The data could not be saved. Is there enough space? About 200 MB are needed.",
+      "failed": "That did not work. Try again in a moment."
+    },
+    "mapSource": "Places: DB-IP.com, {month}",
+    "mapVague": "Place uncertain",
+    "mapVagueWhy": "The name of the station does not reveal a place. This comes from a database, but fits the response times.",
+    "mapUnknown": {
+      "one": "Place unknown",
+      "other": "{n} stations, place unknown"
+    },
+    "mapData": "Places for the world map",
+    "mapDataWhy": "As of {month}, {size} MB on this PC",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomFit": "Show the whole way",
+    "update": "Update",
+    "delete": "Delete",
+    "mini": "Mini window",
+    "expand": "Back to the full window",
+    "add": "Add",
+    "ping": "Ping",
+    "responseTime": "Response time",
+    "packetLost": "Lost packet",
+    "lossBegins": "The loss begins here",
+    "rarely": "Rarely answers but forwards everything",
+    "mostly": "Mostly {from} to {to} ms",
+    "zones": {
+      "home": [
+        "At home",
+        "your network"
+      ],
+      "vpn": [
+        "VPN",
+        "your VPN server"
+      ],
+      "provider": [
+        "",
+        "your provider"
+      ],
+      "exchange": [
+        "",
+        "internet exchange"
+      ],
+      "transit": [
+        "",
+        "on the way"
+      ],
+      "target": [
+        "",
+        "the target"
+      ]
+    },
+    "targets": "{n} targets",
+    "allFine": "All {n} targets can be reached without problems.",
+    "affected": "Affected: {hosts}.",
+    "share": "Share",
+    "ctrl": "Ctrl",
+    "copyText": "Copy as WinMTR text",
+    "copyPicture": "Copy as picture",
+    "saveAs": "Save as…",
+    "copiedNotice": "Copied to the clipboard",
+    "savedNotice": "Saved",
+    "failedNotice": "That did not work",
+    "homeNetwork": "Home network",
+    "history": "History",
+    "historyEmpty": "Every measurement that ran longer than a few seconds appears here.",
+    "historyNothing": "There is no measurement for this.",
+    "search": "Search for a target",
+    "eraseAll": "Delete all",
+    "eraseSure": "Really delete everything?",
+    "erase": "Delete from the history",
+    "loadMore": "Show older ones",
+    "again": "Measure again",
+    "settings": "Settings",
+    "background": "Background",
+    "keepMeasuring": "Keep measuring in the background",
+    "keepMeasuringWhy": "After closing the window, Glowping keeps measuring. An icon next to the clock opens it again.",
+    "onTrouble": "When there is trouble",
+    "notify": "Windows notification",
+    "notifyWhy": "When trouble begins and when it is over. Not while Glowping is in front.",
+    "notifyOff": "Notifications are switched off in Windows, so nothing will appear.",
+    "openWindows": "Open Windows settings",
+    "discordWhy": "The same messages in a channel. You find the webhook address there under “Edit Channel”, “Integrations”.",
+    "webhook": "Webhook address",
+    "test": "Test",
+    "discordSent": "Sent. Have a look at the channel.",
+    "discordTroubles": {
+      "address": "That is not a webhook address of Discord.",
+      "gone": "This webhook no longer exists.",
+      "busy": "Discord does not accept anything right now. Try again in a moment.",
+      "offline": "Discord cannot be reached.",
+      "failed": "That did not work."
+    },
+    "general": "General",
+    "appearance": "Appearance",
+    "mode": "Color mode",
+    "modes": {
+      "dark": "Dark",
+      "light": "Light"
+    },
+    "modeFixed": "Set by the chosen theme.",
+    "theme": "Theme",
+    "themeWhy": "Own themes are CSS files. Saved changes appear at once.",
+    "themeWindows": "Windows",
+    "themesOwn": "Own",
+    "openFolder": "Open folder",
+    "about": "About Glowping",
+    "version": "Version {version}",
+    "outside": "Check from outside",
+    "outsideWhy": "Servers in several countries ping {target}. That shows whether the target has a problem or your line.",
+    "outsidePrivacy": "For this, the free service globalping.io learns the address of the target and, like any website, your IP address.",
+    "outsideBusy": "The servers are measuring, this takes about ten seconds.",
+    "outsideTroubles": {
+      "offline": "The service globalping.io cannot be reached.",
+      "busy": "There are no checks left for this hour. Try again later.",
+      "private": "The target is in a private network. Nobody can reach it from outside.",
+      "failed": "That did not work. Try again in a moment."
+    },
+    "you": "You",
+    "noResult": "No result",
+    "loadTest": "Load test",
+    "loadWhy": "Downloads and uploads as fast as possible and keeps measuring the ping. That shows whether your line still reacts quickly when it is busy.",
+    "loadPrivacy": "This takes about 25 seconds and transfers up to 1 GB to and from servers of Cloudflare, depending on your line. Not suitable for mobile connections with a data limit.",
+    "loadParts": {
+      "idle": "Idle",
+      "down": "Downloading",
+      "up": "Uploading"
+    },
+    "loadTroubles": {
+      "offline": "The test servers of Cloudflare cannot be reached.",
+      "busy": "The test servers do not accept any more right now. Try again in a few minutes.",
+      "failed": "That did not work. Try again in a moment."
+    },
+    "cancel": "Cancel",
+    "ports": "Test a port",
+    "portsWhy": "Checks whether a program at the target answers on this port.",
+    "port": "Port",
+    "portExample": "e.g. 443 or 80, 443",
+    "portInvalid": "Ports are numbers from 1 to 65535.",
+    "services": {
+      "21": "FTP",
+      "22": "SSH",
+      "25": "E-mail",
+      "53": "DNS",
+      "80": "Web",
+      "443": "Web, encrypted",
+      "587": "E-mail",
+      "993": "E-mail",
+      "3306": "MySQL",
+      "3389": "Remote desktop",
+      "5432": "PostgreSQL",
+      "8006": "Proxmox",
+      "8080": "Web",
+      "25565": "Minecraft",
+      "27015": "Steam",
+      "30120": "FiveM"
+    },
+    "doors": {
+      "open": [
+        "Open",
+        ""
+      ],
+      "closed": [
+        "Closed",
+        "The computer is there, but no program answers on this port."
+      ],
+      "silent": [
+        "No answer",
+        "Mostly a firewall blocks the port, or nobody is there."
+      ]
+    },
+    "language": "Language",
+    "likeWindows": "Like Windows",
+    "durationSeconds": {
+      "one": "{n} second",
+      "other": "{n} seconds"
+    },
+    "durationMinutes": {
+      "one": "{n} minute",
+      "other": "{n} minutes"
+    },
+    "durationHours": "{h} h {m} min",
+    "everySecond": "Measuring every second",
+    "stopped": "Stopped",
+    "minutes": "{time} minutes",
+    "lost": "Lost",
+    "now": "now",
+    "secondsAgo": "{s} s ago",
+    "minutesAgo": "{m} min {s} s ago",
+    "wholeMinutesAgo": "{m} min ago",
+    "switchTo": "Measure over {v}",
+    "columns": [
+      "No.",
+      "Station",
+      "Loss",
+      "Sent",
+      "Received",
+      "Best",
+      "Average",
+      "Worst",
+      "Last",
+      "Jitter",
+      "History"
+    ],
+    "columnHelp": [
+      "",
+      "",
+      "Share of packets without an answer",
+      "",
+      "",
+      "Shortest response time in milliseconds",
+      "Average response time in milliseconds",
+      "Longest response time in milliseconds",
+      "Latest response time in milliseconds",
+      "Average difference between one answer and the next, in milliseconds",
+      "Response times of the last minutes, lost packets as red bars"
+    ],
+    "troubles": {
+      "input": [
+        "That does not look like a target",
+        "Enter a name such as github.com or an IP address."
+      ],
+      "name": [
+        "Name not found",
+        "Nobody knows this name right now. Check the spelling and your internet connection."
+      ]
+    },
+    "updates": "Look for updates automatically",
+    "updatesWhy": "At the start and every hour. Nothing is installed until you say so.",
+    "updateLook": "Look for updates",
+    "updateNone": "You have the newest version.",
+    "updateReady": "Update",
+    "updateTitle": "Glowping {version} is here",
+    "updateText": "You have version {current}.",
+    "updateHint": "Glowping restarts by itself afterwards. Running measurements end and are kept in the history.",
+    "updateInstall": "Install now",
+    "updateLoading": "Downloading and installing",
+    "updateTroubles": {
+      "offline": "GitHub cannot be reached right now. Try again later.",
+      "locked": "Glowping is not allowed to write to its folder. Move it somewhere else.",
+      "failed": "That did not work. Download the new version from GitHub."
+    },
+    "terminal": "Command in the terminal",
+    "terminalWhy": "Measure with “glowping github.com” in every new terminal",
+    "licenses": "Licenses"
+  },
+  "core": {
+    "measuring": {
+      "title": "Still measuring",
+      "text": {
+        "one": "One more second until the result.",
+        "other": "{n} more seconds until the result."
+      }
+    },
+    "fine": {
+      "title": "Everything is fine",
+      "text": "No packet loss to {host}.",
+      "single": "Single packets got lost. That is normal and not noticeable."
+    },
+    "recovered": {
+      "title": "Everything is fine right now",
+      "text": "Since the start, {loss} of the packets got lost, but hardly any in the last two minutes."
+    },
+    "silent": {
+      "title": "{host} does not answer pings",
+      "way": "The way there works up to station {nr}. Many servers are set up like this on purpose.",
+      "near": "The device may be switched off or set up like this."
+    },
+    "gone": {
+      "title": "{host} no longer answers",
+      "until": "Packets still arrive up to station {nr}.",
+      "untilAt": "Packets still arrive up to station {nr} ({name})."
+    },
+    "noRouter": {
+      "title": "Your router no longer answers",
+      "wifi": "The Wi-Fi is gone or heavily disturbed.",
+      "cable": "Check the network cable and whether the router is running."
+    },
+    "noInternet": {
+      "title": "No internet",
+      "text": "Nothing arrives behind your router anymore. Usually the line or the provider is the cause.",
+      "vpn": "Nothing arrives behind the VPN server anymore. Try another VPN location or go without the VPN."
+    },
+    "noVpn": {
+      "title": "The VPN server no longer answers",
+      "text": "Either the VPN connection is broken or your internet is gone."
+    },
+    "advice": {
+      "wifi": "Try it closer to the router or with a network cable.",
+      "cable": "Check network cables and sockets.",
+      "vpn": "Try it without the VPN to see whether your line is the cause."
+    },
+    "loss": {
+      "somewhere": "{loss} of the packets get lost",
+      "near": "Other targets are affected too, so it is more likely your line. It is not possible to be more precise yet.",
+      "nearVpn": "Other targets are affected too, so it is more likely the VPN or your line. It is not possible to be more precise yet.",
+      "unknown": "It is not possible to say where yet.",
+      "wifi": "The problem is in your Wi-Fi",
+      "home": "The problem is in your home network",
+      "homeText": "Packets already get lost on the way to the router, {loss} in total.",
+      "vpn": "Packets get lost on the way to the VPN server",
+      "vpnText": "It is {loss} in total.",
+      "provider": "{name} is losing packets",
+      "ownProvider": "Your provider is losing packets",
+      "exchange": "Packets get lost at the exchange {name}",
+      "transit": "Packets get lost on the way at {name}",
+      "target": "Packets get lost at the target",
+      "from": "{loss} loss from station {nr} on.",
+      "homeFine": "Your home network is fine.",
+      "providerFine": "Your home network and your provider are fine.",
+      "vpnFine": "Everything is fine up to the VPN server.",
+      "othersFine": "You reach other targets without loss.",
+      "othersLossy": "Other targets are affected too.",
+      "better": "Over {version} everything arrives."
+    },
+    "unsteady": {
+      "title": "Response times vary a lot",
+      "from": "Response times vary from {name} on",
+      "text": "They jump by around {by} ms. You notice that in games and calls.",
+      "wifi": "Your Wi-Fi is unsteady",
+      "home": "Your home network is unsteady",
+      "homeText": "Response times already vary by {by} ms on the way to the router.",
+      "vpn": "The VPN connection is unsteady",
+      "vpnText": "Response times already vary by {by} ms on the way to the VPN server."
+    },
+    "offline": {
+      "title": "No connection",
+      "text": "This PC cannot reach a network right now. Measuring continues by itself as soon as it is back."
+    },
+    "absent": {
+      "title": "Nobody at this address",
+      "text": "The address belongs to your network, but no device responds. It may be switched off."
+    },
+    "refused": {
+      "title": "Target unreachable",
+      "text": "A station reports that there is no way to the target from there: {by}"
+    },
+    "lookBack": {
+      "text": {
+        "one": "For about a minute, at {last}.",
+        "other": "For {n} minutes altogether, last at {last}."
+      },
+      "shortTitle": "Too short for a result",
+      "short": "Less than 20 seconds were measured.",
+      "noLoss": "No packet loss.",
+      "single": "Only single packets got lost."
+    },
+    "load": {
+      "noneTitle": "No result",
+      "none": "Too few answers arrived.",
+      "goodTitle": "Your line stays fast even under load",
+      "good": "The ping rises by {amount} ms at most. Games and calls run alongside without problems.",
+      "warnTitle": "Under load the ping rises noticeably",
+      "warn": "You notice that in fast games while somebody else is loading something.",
+      "badTitle": "Under load the ping breaks down",
+      "bad": "Calls and games stutter then. It often helps to set up prioritization in the router or to limit large transfers.",
+      "down": "While downloading it rises by {amount} ms.",
+      "up": "While uploading it rises by {amount} ms.",
+      "lost": "{loss} of the packets get lost meanwhile."
+    },
+    "outside": {
+      "noneTitle": "No result",
+      "none": "The servers did not answer. Try again in a moment.",
+      "silentTitle": "The target answers nobody's pings",
+      "silent": "So it is not about you. Many servers are set up like this on purpose.",
+      "onlyYouTitle": "The target does not answer from outside",
+      "onlyYou": "Apparently it only answers pings from some networks. Everything is fine on your side.",
+      "deadTitle": "The target cannot be reached from outside either",
+      "dead": "The problem is at the target, not your line.",
+      "lossyTitle": "Packets get lost from outside as well",
+      "lossy": "{some} of {all} places are affected. So the problem is at the target or close to it, not your line.",
+      "blockedTitle": "The target answers, just not you",
+      "blocked": "Something between you and the target prevents the answer, such as a firewall, a VPN or your provider.",
+      "fineTitle": "Everything is fine from outside as well",
+      "fine": "{some} of {all} places reach the target without loss.",
+      "yoursTitle": "From outside the target is fine",
+      "yours": "{some} of {all} places reach it without loss. So the problem is on your side or on the way from you to there.",
+      "except": "Only from {places} packets get lost."
+    },
+    "news": {
+      "since": "{hosts}, since {since}.",
+      "overTitle": "Everything is fine again",
+      "over": "{hosts}: {title}, from {since} to {until}."
+    },
+    "background": {
+      "title": "Glowping keeps measuring",
+      "text": "A click on the icon next to the clock opens it again.",
+      "open": "Open",
+      "quit": "Quit"
+    },
+    "discord": {
+      "title": "Glowping is connected",
+      "text": "A message appears here when trouble begins and when it is over."
+    },
+    "file": {
+      "page": "Web page",
+      "columns": [
+        "No.",
+        "Name",
+        "Address",
+        "Network",
+        "Loss in %",
+        "Sent",
+        "Received",
+        "Best",
+        "Average",
+        "Worst",
+        "Last",
+        "Jitter"
+      ]
+    }
+  }
+}

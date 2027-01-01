@@ -1,0 +1,55 @@
+# Builds Glowping and publishes it as soon as a tag like v1.2.3 is pushed (`node scripts/release.mjs <version>`).
+# The release gets the installer, the portable version and latest.json, which tells running copies about the update.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check tag against version, read the notes from CHANGELOG.md
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then echo "::error::Tag $GITHUB_REF_NAME does not match version $version"; exit 1; fi
+          node scripts/release-notes.mjs "$version" > notes.md
+
+      - uses: Swatinem/rust-cache@v2
+
+      - run: npm ci
+
+      - name: Test
+        run: |
+          npm run check
+          cargo test --release -p glowping-core -p glowping-data
+
+      - name: Build, sign and pack
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          npm run installer
+          node scripts/package.mjs
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" target/release/bundle/upload/* --title "Glowping ${GITHUB_REF_NAME#v}" --notes-file notes.md

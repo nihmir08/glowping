@@ -1,0 +1,11 @@
+{
+  "build": {
+    "beforeBuildCommand": "npm run build && cargo build --release -p glowping-console"
+  },
+  "bundle": {
+    "createUpdaterArtifacts": true,
+    "resources": {
+      "../target/release/glowping-console.exe": "glowping.com"
+    }
+  }
+}

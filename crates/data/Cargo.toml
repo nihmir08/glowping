@@ -1,0 +1,12 @@
+[package]
+name = "glowping-data"
+description = "Which network an address belongs to, and the history of measurements"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+glowping-core = { path = "../core" }
+maxminddb = { version = "0.35", features = ["mmap"] }
+rusqlite = { version = "0.40", features = ["bundled"] }
+serde.workspace = true

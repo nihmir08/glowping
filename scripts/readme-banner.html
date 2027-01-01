@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- The banner of the README. Captured by scripts/readme-images.mjs as docs/images/banner.png (1600 × 560). -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1600px; height: 560px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: 'Segoe UI Variable Display', 'Segoe UI', sans-serif;
+    color: #fff;
+    background:
+      radial-gradient(900px 560px at 4% -14%, rgba(76, 194, 255, 0.34), transparent 62%),
+      radial-gradient(820px 620px at 104% 114%, rgba(0, 87, 184, 0.5), transparent 62%), #0b0f16;
+  }
+  svg.way { position: absolute; inset: 0; }
+  .left { position: absolute; left: 92px; top: 0; bottom: 0; width: 730px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+  .brand { display: flex; align-items: center; gap: 26px; }
+  .brand img { width: 116px; height: 116px; filter: drop-shadow(0 0 34px rgba(76, 194, 255, 0.5)); }
+  h1 { font-size: 104px; font-weight: 700; letter-spacing: -3px; line-height: 1; }
+  p { max-width: 620px; font-size: 31px; line-height: 1.35; color: #d3dbe6; }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .chips b { padding: 7px 12px 8px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 8px; background: rgba(255, 255, 255, 0.06); font-size: 16px; font-weight: 500; color: #dfe7f1; }
+  .shot {
+    position: absolute; left: 850px; top: 62px; width: 900px; border-radius: 14px; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6), 0 0 120px rgba(76, 194, 255, 0.16);
+    transform: perspective(1800px) rotateY(-13deg) rotateX(4deg);
+    transform-origin: left center;
+  }
+  .shot img { display: block; width: 100%; }
+</style>
+</head>
+<body>
+  <svg class="way" width="1600" height="560" fill="none" stroke="#4cc2ff" stroke-opacity="0.16" stroke-width="2">
+    <path d="M-20 520 C 220 470 300 500 470 505 S 760 420 1000 500 S 1400 520 1640 430" />
+    <path d="M-20 70 C 180 30 330 80 540 52 S 800 90 1000 30" />
+  </svg>
+  <div class="left">
+    <div class="brand"><img src="../src-tauri/icons/icon.png" alt="" /><h1>Glowping</h1></div>
+    <p>Shows where your connection loses packets, and says it in plain words.</p>
+    <div class="chips"><b>Traceroute + ping</b><b>World map</b><b>Alerts</b><b>History</b><b>Load test</b><b>Portable</b></div>
+  </div>
+  <div class="shot"><img src="../docs/images/table.png" alt="" /></div>
+</body>
+</html>

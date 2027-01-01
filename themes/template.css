@@ -1,0 +1,157 @@
+/* name: My theme
+ *
+ * Every line is optional: delete what you do not want to change. Saved changes appear at once.
+ * Add a line "mode: dark" or "mode: light" above if the theme only fits one of them. Otherwise it applies to both, and
+ * colors for dark go into: @media (prefers-color-scheme: dark) { :root { ... } }
+ */
+:root {
+  /* Font of all texts */
+  /* --font: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif; */
+
+  /* Font of large headings */
+  /* --font-display: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', sans-serif; */
+
+  /* Font with the icons */
+  /* --font-icons: 'Segoe Fluent Icons', 'Segoe MDL2 Assets'; */
+
+  /* Size of normal text */
+  /* --font-size: 14px; */
+
+  /* Size of explanations */
+  /* --font-size-small: 12px; */
+
+  /* Rounding of buttons and fields */
+  /* --radius-control: 4px; */
+
+  /* Rounding of areas */
+  /* --radius-card: 4px; */
+
+  /* Rounding of menus and dialogs */
+  /* --radius-flyout: 8px; */
+
+  /* Distance between buttons */
+  /* --space: 8px; */
+
+  /* Distance to the edge of the window */
+  /* --page-padding: 20px; */
+
+  /* Height of the title bar */
+  /* --titlebar-height: 44px; */
+
+  /* Height of a row in the table */
+  /* --row-height: 40px; */
+
+  /* Course of animations */
+  /* --ease: cubic-bezier(0, 0, 0, 1); */
+
+  /* Main buttons, switches, highlights */
+  /* --accent: #0067c0; */
+
+  /* Text on the accent color */
+  /* --on-accent: #fff; */
+
+  /* Behind everything; may be a gradient. `transparent` shows the background of Windows 11 */
+  /* --window: #f3f3f3; */
+
+  /* The same where nothing may shine through */
+  /* --window-solid: #f3f3f3; */
+
+  /* Areas */
+  /* --card: rgba(255, 255, 255, 0.7); */
+
+  /* Areas under the mouse */
+  /* --card-hover: rgba(249, 249, 249, 0.5); */
+
+  /* Edge of areas */
+  /* --card-border: rgba(0, 0, 0, 0.058); */
+
+  /* Buttons */
+  /* --control: rgba(255, 255, 255, 0.7); */
+
+  /* Buttons under the mouse */
+  /* --control-hover: rgba(249, 249, 249, 0.5); */
+
+  /* Edge of buttons and fields */
+  /* --control-border: rgba(0, 0, 0, 0.058); */
+
+  /* Upper edge of buttons */
+  /* --control-border-top: rgba(0, 0, 0, 0.058); */
+
+  /* Lower edge of buttons */
+  /* --control-border-bottom: rgba(0, 0, 0, 0.162); */
+
+  /* Text fields */
+  /* --field: rgba(255, 255, 255, 0.7); */
+
+  /* Text field with the cursor */
+  /* --field-focus: #fff; */
+
+  /* Lower edge of text fields */
+  /* --field-underline: rgba(0, 0, 0, 0.446); */
+
+  /* Rows and quiet buttons under the mouse */
+  /* --subtle: rgba(0, 0, 0, 0.037); */
+
+  /* The same while pressed */
+  /* --subtle-pressed: rgba(0, 0, 0, 0.024); */
+
+  /* Dividing lines */
+  /* --divider: rgba(0, 0, 0, 0.08); */
+
+  /* Menus and dialogs */
+  /* --flyout: #f9f9f9; */
+
+  /* Edge of menus and dialogs */
+  /* --flyout-border: rgba(0, 0, 0, 0.09); */
+
+  /* Shadows */
+  /* --shadow: rgba(0, 0, 0, 0.14); */
+
+  /* Text */
+  /* --text: rgba(0, 0, 0, 0.896); */
+
+  /* Explanations */
+  /* --text-secondary: rgba(0, 0, 0, 0.606); */
+
+  /* Least important text */
+  /* --text-tertiary: rgba(0, 0, 0, 0.55); */
+
+  /* Everything is fine */
+  /* --good: #0f7b0f; */
+
+  /* Warning */
+  /* --warn: #9d5d00; */
+
+  /* Trouble */
+  /* --bad: #c42b1c; */
+
+  /* Text on the color of trouble */
+  /* --on-bad: #fff; */
+
+  /* Behind warnings */
+  /* --warn-background: #fff4ce; */
+
+  /* Behind trouble */
+  /* --bad-background: #fde7e9; */
+
+  /* Response times in charts */
+  /* --chart-line: var(--accent); */
+
+  /* Lost packets in charts */
+  /* --chart-loss: #d13438; */
+
+  /* Sea on the map */
+  /* --map-sea: rgba(0, 90, 158, 0.06); */
+
+  /* Land on the map */
+  /* --map-land: rgba(0, 0, 0, 0.09); */
+
+  /* Borders on the map */
+  /* --map-border: rgba(255, 255, 255, 0.9); */
+
+  /* Names of countries on the map */
+  /* --map-text: rgba(0, 0, 0, 0.42); */
+
+  /* Close button under the mouse */
+  /* --close-hover: #c42b1c; */
+}
