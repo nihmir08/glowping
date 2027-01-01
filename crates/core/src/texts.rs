@@ -47,12 +47,21 @@ fn merge(into: &mut Value, from: Value) {
     }
 }
 
+/// Some texts of the window name Windows. The part `linux` has others for them.
+fn replace_for_linux(data: &mut Value) {
+    let others = data["linux"].take();
+    merge(&mut data["ui"], others);
+}
+
 impl Texts {
     /// `code` as in `de` or `pt-BR`. `None` if that is no language or the file is not readable.
     pub fn read(code: &str, json: &str) -> Option<Self> {
         let language: LanguageIdentifier = code.parse().ok()?;
         let mut data: Value = serde_json::from_str(ENGLISH).ok()?;
         merge(&mut data, serde_json::from_str(json.trim_start_matches('\u{feff}')).ok()?);
+        if cfg!(target_os = "linux") {
+            replace_for_linux(&mut data);
+        }
         let known = PluralRules::get_locales(PluralRuleType::CARDINAL);
         let plain = LanguageIdentifier::from_parts(language.language, None, None, &[]);
         let rule = [language, plain]
@@ -211,6 +220,26 @@ pub mod tests {
             );
             assert_eq!(english.difference(&found).collect::<Vec<_>>(), Vec::<&(String, BTreeSet<String>)>::new(), "{code} lacks");
             assert!(Texts::included(code).is_some(), "{code}");
+        }
+    }
+
+    /// How many texts speak of Windows.
+    fn windows(value: &Value) -> usize {
+        match value {
+            Value::Object(parts) => parts.values().map(windows).sum(),
+            Value::Array(parts) => parts.iter().map(windows).sum(),
+            _ => usize::from(value.as_str().is_some_and(|text| text.contains("Windows"))),
+        }
+    }
+
+    #[test]
+    fn nothing_under_linux_speaks_of_windows() {
+        for (code, json) in INCLUDED {
+            let mut data: Value = serde_json::from_str(json).unwrap();
+            let others = data["linux"].as_object().unwrap().clone();
+            replace_for_linux(&mut data);
+            assert!(others.iter().all(|(key, text)| data["ui"][key] == *text), "{code}");
+            assert_eq!(windows(&data["ui"]), 0, "{code}");
         }
     }
 

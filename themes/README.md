@@ -36,6 +36,7 @@ These names stay the same in future versions. Colors not mentioned keep the valu
 | `--radius-control` | Rounding of buttons and fields |
 | `--radius-card` | Rounding of areas |
 | `--radius-flyout` | Rounding of menus and dialogs |
+| `--radius-window` | Rounding of the window itself. Only under Linux; Windows takes care of it itself |
 | `--space` | Distance between buttons |
 | `--page-padding` | Distance to the edge of the window |
 | `--titlebar-height` | Height of the title bar |

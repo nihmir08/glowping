@@ -1,4 +1,4 @@
-//! What the user has set. The file may be missing; then everything follows Windows.
+//! What the user has set. The file may be missing; then everything follows the system.
 
 use std::{
     path::{Path, PathBuf},
@@ -8,10 +8,7 @@ use std::{
 use glowping_core::Texts;
 use serde::{Deserialize, Serialize};
 
-use crate::{
-    languages::{self, Language},
-    themes::Mode,
-};
+use crate::languages::{self, Language};
 
 /// How measurements are shown.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize, Serialize)]
@@ -28,13 +25,20 @@ pub enum View {
     Map,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Mode {
+    Dark,
+    Light,
+}
+
 /// What Glowping does while nobody is looking.
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Care {
     /// Keep measuring after the window was closed.
     pub background: bool,
-    /// Show a message of Windows when trouble begins and ends.
+    /// Show a message of the system when trouble begins and ends.
     pub notify: bool,
     /// Address of a webhook that gets the same messages; empty for none.
     pub discord: String,
@@ -56,17 +60,19 @@ impl Default for Care {
 #[derive(Clone, Default, Deserialize, Serialize)]
 #[serde(default, rename_all = "camelCase")]
 struct Values {
-    /// `None` follows Windows.
+    /// `None` follows the system.
     language: Option<String>,
     view: View,
-    /// See `themes.rs`; empty for the look of Windows.
+    /// See `themes.rs`; empty for the look of the system.
     theme: String,
-    /// `None` follows Windows.
+    /// `None` follows the system.
     mode: Option<Mode>,
     #[serde(flatten)]
     care: Care,
     /// Already explained where Glowping is after closing the window.
     explained: bool,
+    /// Already explained how the small window stays on top where it cannot do so by itself.
+    explained_small: bool,
 }
 
 pub struct Settings {
@@ -95,7 +101,7 @@ impl Settings {
         self.values.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
-    /// What is set; `None` follows Windows.
+    /// What is set; `None` follows the system.
     pub fn language(&self) -> Option<String> {
         self.values().language.clone()
     }
@@ -147,6 +153,15 @@ impl Settings {
         let first = !self.values().explained;
         if first {
             self.change(|values| values.explained = true);
+        }
+        first
+    }
+
+    /// The same for the small window.
+    pub fn explain_small(&self) -> bool {
+        let first = !self.values().explained_small;
+        if first {
+            self.change(|values| values.explained_small = true);
         }
         first
     }

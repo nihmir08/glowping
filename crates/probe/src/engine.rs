@@ -4,7 +4,6 @@ use std::{
     collections::VecDeque,
     io,
     net::IpAddr,
-    ptr::null,
     sync::{
         mpsc::{self, Receiver, Sender},
         Arc, Mutex, PoisonError,
@@ -14,17 +13,10 @@ use std::{
 };
 
 use glowping_core::{Answer, Outcome, Probe, Route};
-use windows_sys::Win32::{
-    Foundation::HANDLE,
-    System::Threading::{
-        CreateEventW, CreateWaitableTimerExW, GetCurrentThread, SetEvent, SetThreadPriority, SetWaitableTimer, WaitForMultipleObjectsEx, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION,
-        INFINITE, THREAD_PRIORITY_HIGHEST, TIMER_ALL_ACCESS,
-    },
-};
 
 use crate::{
     dns::Address,
-    echo::{self, Echo},
+    system::{Echo, Wake},
 };
 
 /// After this time a probe counts as lost.
@@ -54,34 +46,22 @@ enum Command {
 /// buffers.
 pub struct Engine {
     commands: Sender<Command>,
-    wake: Event,
+    wake: Wake,
 }
-
-#[derive(Clone, Copy)]
-struct Event(HANDLE);
-// SAFETY: Event handles may be used from any thread.
-unsafe impl Send for Event {}
-unsafe impl Sync for Event {}
 
 impl Engine {
     /// Starts the thread. `changed` is called on it with the number of a measurement that has new results.
     pub fn start(changed: impl Fn(u64) + Send + 'static) -> io::Result<Self> {
         let (commands, inbox) = mpsc::channel();
-        // SAFETY: An unnamed event without special rights.
-        let wake = Event(unsafe { CreateEventW(null(), 0, 0, null()) });
-        if wake.0.is_null() {
-            return Err(io::Error::last_os_error());
-        }
+        let wake = Wake::new()?;
+        let waiting = wake.clone();
         let (ready, opened) = mpsc::channel();
-        thread::Builder::new().name("probes".into()).spawn(move || {
-            let wake = wake;
-            match Echo::open() {
-                Ok(echo) => {
-                    let _ = ready.send(Ok(()));
-                    run(&echo, wake, &inbox, changed);
-                }
-                Err(error) => drop(ready.send(Err(error))),
+        thread::Builder::new().name("probes".into()).spawn(move || match Echo::open(waiting) {
+            Ok(echo) => {
+                let _ = ready.send(Ok(()));
+                run(echo, &inbox, changed);
             }
+            Err(error) => drop(ready.send(Err(error))),
         })?;
         opened.recv().unwrap_or_else(|_| Err(io::ErrorKind::Other.into()))?;
         Ok(Self { commands, wake })
@@ -101,8 +81,7 @@ impl Engine {
 
     fn tell(&self, command: Command) {
         if self.commands.send(command).is_ok() {
-            // SAFETY: The event is never closed.
-            unsafe { SetEvent(self.wake.0) };
+            self.wake.ring();
         }
     }
 }
@@ -152,10 +131,7 @@ fn lock(route: &Mutex<Route>) -> std::sync::MutexGuard<'_, Route> {
     route.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-fn run(echo: &Echo, wake: Event, inbox: &Receiver<Command>, changed: impl Fn(u64)) {
-    // SAFETY: Applies to the calling thread. Answers should be timed even if the computer is busy.
-    unsafe { SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST) };
-    let timer = Timer::new();
+fn run(mut echo: Echo, inbox: &Receiver<Command>, changed: impl Fn(u64)) {
     let mut running: Vec<Measurement> = Vec::new();
     let mut touched: Vec<u64> = Vec::new();
     loop {
@@ -178,7 +154,7 @@ fn run(echo: &Echo, wake: Event, inbox: &Receiver<Command>, changed: impl Fn(u64
             }
         }
 
-        echo::take_finished(|request, outcome| {
+        echo.take_finished(|request, outcome| {
             // Answers to a measurement that has been stopped meanwhile are dropped here.
             let Some(m) = running.iter_mut().find(|m| m.id == request.owner) else {
                 return;
@@ -212,40 +188,6 @@ fn run(echo: &Echo, wake: Event, inbox: &Receiver<Command>, changed: impl Fn(u64
         touched.dedup();
         touched.drain(..).for_each(&changed);
 
-        timer.wait(wake, running.iter().map(Measurement::next_event).min());
-    }
-}
-
-/// Waiting with a precision of about a millisecond, without raising the timer frequency of the whole system.
-struct Timer(HANDLE);
-
-impl Timer {
-    fn new() -> Self {
-        // SAFETY: An unnamed timer without special rights. Older versions of Windows 10 do not know the precise kind.
-        unsafe {
-            let precise = CreateWaitableTimerExW(null(), null(), CREATE_WAITABLE_TIMER_HIGH_RESOLUTION, TIMER_ALL_ACCESS);
-            Self(if precise.is_null() {
-                CreateWaitableTimerExW(null(), null(), 0, TIMER_ALL_ACCESS)
-            } else {
-                precise
-            })
-        }
-    }
-
-    /// Returns at `until`, on a command or after an answer, whichever comes first.
-    fn wait(&self, wake: Event, until: Option<Instant>) {
-        let count = match until {
-            Some(until) => {
-                // Negative: relative to now, in steps of 100 nanoseconds. Zero would mean "immediately", which is fine.
-                let due = -((until.saturating_duration_since(Instant::now()).as_nanos() / 100) as i64);
-                // SAFETY: The timer is valid and `due` outlives the call.
-                unsafe { SetWaitableTimer(self.0, &due, 0, None, null(), 0) };
-                2
-            }
-            None => 1,
-        };
-        let handles = [wake.0, self.0];
-        // SAFETY: `count` is at most the length of `handles`. The wait is alertable, so finished requests report in here.
-        unsafe { WaitForMultipleObjectsEx(count, handles.as_ptr(), 0, INFINITE, 1) };
+        echo.wait(running.iter().map(Measurement::next_event).min());
     }
 }

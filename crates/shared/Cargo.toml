@@ -1,0 +1,29 @@
+[package]
+name = "glowping-shared"
+description = "Everything the window and the terminal have in common: measuring, settings, history, command line"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["history"]
+history = ["glowping-data/history"]
+
+[dependencies]
+glowping-core = { path = "../core" }
+glowping-data = { path = "../data", default-features = false }
+glowping-probe = { path = "../probe" }
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies.windows-sys]
+workspace = true
+features = [
+  "Win32_Foundation",
+  "Win32_Globalization",
+  "Win32_System_Console",
+  "Win32_System_Time",
+]

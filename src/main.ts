@@ -9,6 +9,7 @@ import { setTexts } from './lib/text.svelte';
 const root = document.documentElement;
 setTexts(boot.texts);
 root.toggleAttribute('data-mica', boot.mica);
+root.dataset.system = boot.system;
 
 function applyAccent(accent: Accent | null) {
   if (!accent) return;
@@ -35,5 +36,6 @@ for (const type of ['dragover', 'drop'] as const) addEventListener(type, (event)
 
 mount(App, { target: document.getElementById('app')! });
 
-// Two frames later the first picture is on the glass.
-requestAnimationFrame(() => requestAnimationFrame(() => void ready()));
+// Two frames later the first picture is on the glass. A window that is not open yet draws nothing: it has to open first.
+if (document.hidden) void ready();
+else requestAnimationFrame(() => requestAnimationFrame(() => void ready()));

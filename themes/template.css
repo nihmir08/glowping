@@ -9,10 +9,10 @@
   /* --font: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif; */
 
   /* Font of large headings */
-  /* --font-display: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', sans-serif; */
+  /* --font-display: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif; */
 
   /* Font with the icons */
-  /* --font-icons: 'Segoe Fluent Icons', 'Segoe MDL2 Assets'; */
+  /* --font-icons: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', 'Glowping Icons'; */
 
   /* Size of normal text */
   /* --font-size: 14px; */
@@ -28,6 +28,9 @@
 
   /* Rounding of menus and dialogs */
   /* --radius-flyout: 8px; */
+
+  /* Rounding of the window itself, only under Linux */
+  /* --radius-window: 12px; */
 
   /* Distance between buttons */
   /* --space: 8px; */

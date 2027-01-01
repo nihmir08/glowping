@@ -14,28 +14,38 @@ glowping-data = { path = "../crates/data" }
 flate2 = "1"
 futures-util = { version = "0.3", default-features = false }
 glowping-probe = { path = "../crates/probe" }
+glowping-shared = { path = "../crates/shared" }
 serde.workspace = true
 serde_json.workspace = true
 reqwest = { version = "0.13", default-features = false, features = ["json", "native-tls", "stream"] }
 tauri = { version = "2", features = ["tray-icon"] }
-tauri-plugin-dialog = "2"
 tauri-plugin-single-instance = "2"
 tauri-plugin-updater = { version = "2", default-features = false, features = ["native-tls", "system-proxy"] }
 tokio = { version = "1", features = ["time"] }
-zip = { version = "4", default-features = false, features = ["deflate"] }
-windows = { version = "0.62", features = ["Data_Xml_Dom", "Foundation", "UI_Notifications"] }
 
-[dependencies.windows-sys]
+[target.'cfg(target_os = "linux")'.dependencies]
+glowping-terminal = { path = "../crates/terminal" }
+gdkwayland-sys = "0.19"
+gdkx11 = "0.19"
+gtk = "0.19"
+libc.workspace = true
+tauri = { version = "2", features = ["linux-ksni"] }
+webkit2gtk = "3"
+zbus = "5"
+
+[target.'cfg(windows)'.dependencies]
+tauri-plugin-dialog = "2"
+windows = { version = "0.62", features = ["Data_Xml_Dom", "Foundation", "UI_Notifications"] }
+zip = { version = "4", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies.windows-sys]
 workspace = true
 features = [
   "Win32_Foundation",
   "Win32_Graphics_Dwm",
-  "Win32_Globalization",
   "Win32_Graphics_Gdi",
-  "Win32_System_Console",
   "Win32_System_LibraryLoader",
   "Win32_System_Registry",
-  "Win32_System_Time",
   "Win32_UI_Controls",
   "Win32_UI_Input_KeyboardAndMouse",
   "Win32_UI_Shell",

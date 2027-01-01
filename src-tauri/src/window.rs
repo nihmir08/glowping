@@ -12,11 +12,7 @@ use std::{
 use glowping_core::Texts;
 use serde::Serialize;
 use serde_json::Value;
-use tauri::{
-    window::{Color, Effect, EffectsBuilder},
-    AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent,
-};
-use windows_sys::Win32::Graphics::Dwm::{DwmSetWindowAttribute, DWMWA_CLOAK};
+use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent};
 
 use crate::{
     appearance::{self, Accent},
@@ -24,10 +20,14 @@ use crate::{
     cli::Open,
     languages::Language,
     measure::{Measure, Started},
-    settings::{Care, Settings, View},
-    snap::Snap,
+    settings::{Care, Mode, Settings, View},
     store::{Place, Recent, Shape, Store},
-    themes::{self, Look, Mode},
+    system::{
+        self,
+        frame::{buttons, cloak, come_forward, dress, inner_size, let_go, limit, outer_position, place, stay_on_top, Frame},
+        toast,
+    },
+    themes::{self, Look},
 };
 
 /// If the interface does not report by then, the window is shown anyway: rather an empty window than none.
@@ -73,11 +73,16 @@ impl Mini {
 #[derive(Serialize)]
 struct Boot {
     version: &'static str,
+    /// `windows` or `linux`.
+    system: &'static str,
+    buttons: Buttons,
+    /// There is a place for icons next to the clock.
+    icons: bool,
     mica: bool,
     accent: Option<Accent>,
     recent: Vec<Recent>,
     texts: Spoken,
-    /// What is set; `None` follows Windows.
+    /// What is set; `None` follows the system.
     language: Option<String>,
     languages: Vec<Language>,
     view: View,
@@ -91,6 +96,22 @@ struct Boot {
     running: Vec<Started>,
     #[serde(flatten)]
     wish: Wish,
+}
+
+/// The buttons of the title bar, on the side where the system has them.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Buttons {
+    pub left: Vec<&'static str>,
+    pub right: Vec<&'static str>,
+}
+
+impl Default for Buttons {
+    fn default() -> Self {
+        Self {
+            left: Vec::new(),
+            right: vec!["minimize", "maximize", "close"],
+        }
+    }
 }
 
 /// All texts of the window in one language.
@@ -122,11 +143,13 @@ pub struct Wish {
 pub fn open(app: &AppHandle, wish: Wish) -> tauri::Result<()> {
     let store = app.state::<Store>();
     let settings = app.state::<Arc<Settings>>();
-    let mica = appearance::mica();
     let look = themes::current(app);
     let boot = Boot {
         version: env!("CARGO_PKG_VERSION"),
-        mica,
+        system: std::env::consts::OS,
+        buttons: buttons(),
+        icons: system::shows_icons(),
+        mica: appearance::mica(),
         accent: appearance::accent(),
         recent: store.recent(),
         texts: settings.texts().into(),
@@ -144,30 +167,17 @@ pub fn open(app: &AppHandle, wish: Wish) -> tauri::Result<()> {
     let mut builder = WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
         .title("Glowping")
         .inner_size(1120.0, 720.0)
-        .min_inner_size(SMALLEST.0, SMALLEST.1)
         .center()
         .decorations(false)
         .shadow(true)
         .visible(false)
-        .theme(look.mode.map(Into::into))
+        .theme(look.mode.map(themes::native))
         .initialization_script(format!("window.__GLOWPING__={}", serde_json::to_string(&boot)?));
     if let Some(dir) = crate::portable_dir() {
         builder = builder.data_directory(dir.join("webview"));
     }
-    builder = if mica {
-        // Without a color of its own the window would paint itself white, on top of Mica.
-        builder
-            .transparent(true)
-            .background_color(Color(0, 0, 0, 0))
-            .effects(EffectsBuilder::new().effect(Effect::Mica).build())
-    } else {
-        builder.background_color(if look.mode.map_or_else(appearance::dark, |mode| mode == Mode::Dark) {
-            Color(32, 32, 32, 255)
-        } else {
-            Color(243, 243, 243, 255)
-        })
-    };
-    let window = builder.build()?;
+    let window = dress(builder, look.mode).build()?;
+    limit(&window, SMALLEST, None)?;
     if let Some(place) = store.place(Shape::Full) {
         restore(&window, place);
     }
@@ -176,34 +186,35 @@ pub fn open(app: &AppHandle, wish: Wish) -> tauri::Result<()> {
     let shown = Arc::new(AtomicBool::new(false));
     *app.state::<Mini>().shown() = shown.clone();
 
-    let snap: Arc<OnceLock<Snap>> = Arc::default();
-    let (given, owner) = (snap.clone(), window.clone());
+    let frame: Arc<OnceLock<Frame>> = Arc::default();
+    let (given, owner) = (frame.clone(), window.clone());
     window.run_on_main_thread(move || {
-        if let Some(snap) = Snap::attach(&owner) {
-            let _ = given.set(snap);
+        if let Some(frame) = Frame::attach(&owner) {
+            let _ = given.set(frame);
         }
     })?;
     let watched = window.clone();
     window.on_window_event(move |event| match event {
         WindowEvent::Resized(_) => {
             watched.state::<Measure>().sleep(watched.is_minimized().unwrap_or(false));
-            if let (Some(snap), Ok(scale)) = (snap.get(), watched.scale_factor()) {
+            if let (Some(frame), Ok(scale)) = (frame.get(), watched.scale_factor()) {
                 if watched.state::<Mini>().active() {
-                    snap.hide();
+                    frame.hide();
                 } else {
-                    snap.place(scale);
+                    frame.place(scale);
                 }
             }
         }
         WindowEvent::ScaleFactorChanged { scale_factor, .. } => {
-            if let Some(snap) = snap.get().filter(|_| !watched.state::<Mini>().active()) {
-                snap.place(*scale_factor);
+            if let Some(frame) = frame.get().filter(|_| !watched.state::<Mini>().active()) {
+                frame.place(*scale_factor);
             }
         }
         WindowEvent::CloseRequested { .. } => {
             let (store, measure) = (watched.state::<Store>(), watched.state::<Measure>());
             if watched.state::<Arc<Settings>>().care().background && measure.detach() > 0 {
                 background::enter(watched.app_handle());
+                let_go(&watched);
             } else {
                 for (host, average, loss) in measure.stop_all() {
                     store.remember(&host, average, loss);
@@ -222,7 +233,8 @@ pub fn open(app: &AppHandle, wish: Wish) -> tauri::Result<()> {
         _ => {}
     });
 
-    // Opened but cloaked, the page loads and draws as in a visible window. That way nobody sees it half finished.
+    // Opened but cloaked, the page loads and draws as in a visible window. That way nobody sees it half finished. Where
+    // that is not possible, the window stays closed until the page is ready.
     if cloak(&window, true) {
         window.show()?;
     }
@@ -238,11 +250,15 @@ pub fn come_back(app: &AppHandle, wish: Wish) {
     if let Some(window) = app.get_webview_window("main") {
         let _ = window.emit("wish", wish);
         let _ = window.unminimize();
-        let _ = window.set_focus();
+        come_forward(&window);
     } else {
         let app = app.clone();
         thread::spawn(move || drop(open(&app, wish)));
     }
+}
+
+pub fn small(window: &WebviewWindow) -> bool {
+    window.state::<Mini>().active()
 }
 
 /// Whoever is working with Glowping, or has its small window in view, sees trouble without a message.
@@ -265,7 +281,7 @@ fn reveal_once(window: &WebviewWindow, shown: &AtomicBool) {
     if !shown.swap(true, Ordering::Relaxed) {
         cloak(window, false);
         let _ = window.show();
-        let _ = window.set_focus();
+        come_forward(window);
     }
 }
 
@@ -280,7 +296,7 @@ pub fn shrink(window: &WebviewWindow, rows: u32) -> tauri::Result<()> {
         if maximized {
             window.unmaximize()?;
         }
-        let (at, size) = (window.outer_position()?, window.inner_size()?);
+        let (at, size) = (outer_position(window)?, inner_size(window)?);
         let place = Place {
             x: at.x,
             y: at.y,
@@ -291,12 +307,14 @@ pub fn shrink(window: &WebviewWindow, rows: u32) -> tauri::Result<()> {
         *mini.full() = Some(place);
         mini.active.store(true, Ordering::Relaxed);
         window.set_maximizable(false)?;
-        window.set_always_on_top(true)?;
+        if !stay_on_top(window, true) && window.state::<Arc<Settings>>().explain_small() {
+            let texts = window.state::<Arc<Settings>>().texts();
+            let _ = toast::show(window.app_handle(), &texts.plain("core.small.title"), &texts.plain("core.small.text"), "small", None, true);
+        }
     }
 
     let height = MINI_ROW * f64::from(rows.clamp(1, MINI_ROWS)) + MINI_BORDER;
-    window.set_min_size(Some(LogicalSize::new(MINI_WIDTHS.0, height)))?;
-    window.set_max_size(Some(LogicalSize::new(MINI_WIDTHS.1, height)))?;
+    limit(window, (MINI_WIDTHS.0, height), Some((MINI_WIDTHS.1, height)))?;
 
     let scale = window.scale_factor()?;
     let known = window.state::<Store>().place(Shape::Mini).filter(|place| reachable(window, place));
@@ -306,8 +324,8 @@ pub fn shrink(window: &WebviewWindow, rows: u32) -> tauri::Result<()> {
             known.map_or((MINI_WIDTH * scale).round() as u32, |place| place.width),
         )
     } else {
-        let at = window.outer_position()?;
-        (Some((at.x, at.y)), window.inner_size()?.width)
+        let at = outer_position(window)?;
+        (Some((at.x, at.y)), inner_size(window)?.width)
     };
     let size = PhysicalSize::new(width, (height * scale).round() as u32);
     if let Some(monitor) = window.current_monitor()?.filter(|_| at.is_none()) {
@@ -316,11 +334,8 @@ pub fn shrink(window: &WebviewWindow, rows: u32) -> tauri::Result<()> {
         let bottom = area.position.y + area.size.height as i32;
         at = Some((right - size.width as i32 - margin, bottom - size.height as i32 - margin));
     }
-    window.set_size(size)?;
-    if let Some((x, y)) = at {
-        window.set_position(PhysicalPosition::new(x, above_the_edge(window, x, y, size)))?;
-    }
-    Ok(())
+    let at = at.map(|(x, y)| PhysicalPosition::new(x, above_the_edge(window, x, y, size)));
+    place(window, at, size)
 }
 
 /// Brings the full window back to where it was.
@@ -332,10 +347,9 @@ pub fn expand(window: &WebviewWindow) -> tauri::Result<()> {
     veil(window);
     keep_mini(window);
     mini.active.store(false, Ordering::Relaxed);
-    window.set_always_on_top(false)?;
+    stay_on_top(window, false);
     window.set_maximizable(true)?;
-    window.set_max_size(None::<LogicalSize<f64>>)?;
-    window.set_min_size(Some(LogicalSize::new(SMALLEST.0, SMALLEST.1)))?;
+    limit(window, SMALLEST, None)?;
     let place = mini.full().take();
     if let Some(place) = place {
         restore(window, place);
@@ -344,7 +358,7 @@ pub fn expand(window: &WebviewWindow) -> tauri::Result<()> {
 }
 
 fn keep_mini(window: &WebviewWindow) {
-    if let (Ok(at), Ok(size), Ok(false)) = (window.outer_position(), window.inner_size(), window.is_minimized()) {
+    if let (Ok(at), Ok(size), Ok(false)) = (outer_position(window), inner_size(window), window.is_minimized()) {
         let place = Place {
             x: at.x,
             y: at.y,
@@ -378,16 +392,6 @@ fn veil(window: &WebviewWindow) {
     }
 }
 
-/// A cloaked window counts as visible and is drawn, but does not appear on the screen.
-fn cloak(window: &WebviewWindow, hidden: bool) -> bool {
-    let Ok(hwnd) = window.hwnd() else {
-        return false;
-    };
-    let value = i32::from(hidden);
-    // SAFETY: The window belongs to this program; the value is passed with its real size.
-    unsafe { DwmSetWindowAttribute(hwnd.0.cast(), DWMWA_CLOAK as u32, (&raw const value).cast(), size_of::<i32>() as u32) == 0 }
-}
-
 /// Is the middle of the title bar on a screen that is still there?
 fn reachable(window: &WebviewWindow, place: &Place) -> bool {
     let grip = (place.x + place.width as i32 / 2, place.y + 16);
@@ -398,12 +402,11 @@ fn reachable(window: &WebviewWindow, place: &Place) -> bool {
 }
 
 /// Back to where it was, provided a screen is still there.
-fn restore(window: &WebviewWindow, place: Place) {
-    if reachable(window, &place) {
-        let _ = window.set_position(PhysicalPosition::new(place.x, place.y));
-        let _ = window.set_size(PhysicalSize::new(place.width, place.height));
+fn restore(window: &WebviewWindow, was: Place) {
+    if reachable(window, &was) {
+        let _ = place(window, Some(PhysicalPosition::new(was.x, was.y)), PhysicalSize::new(was.width, was.height));
     }
-    if place.maximized {
+    if was.maximized {
         let _ = window.maximize();
     }
 }
@@ -416,7 +419,7 @@ fn current(window: &WebviewWindow, before: Option<Place>) -> Option<Place> {
     if window.is_maximized().ok()? {
         return before.map(|place| Place { maximized: true, ..place });
     }
-    let (at, size) = (window.outer_position().ok()?, window.inner_size().ok()?);
+    let (at, size) = (outer_position(window).ok()?, inner_size(window).ok()?);
     Some(Place {
         x: at.x,
         y: at.y,

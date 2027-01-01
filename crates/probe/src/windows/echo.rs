@@ -14,13 +14,17 @@ use std::{
     time::Instant,
 };
 
+use super::wait::{Timer, Wake};
 use crate::dns::Address;
 use glowping_core::{Answer, Outcome, Probe};
 use windows_sys::Win32::{
     Foundation::{GetLastError, ERROR_IO_PENDING, HANDLE, INVALID_HANDLE_VALUE},
     NetworkManagement::IpHelper::{Icmp6CreateFile, Icmp6ParseReplies, Icmp6SendEcho2, IcmpCreateFile, IcmpParseReplies, IcmpSendEcho2, ICMP_ECHO_REPLY, IP_OPTION_INFORMATION},
     Networking::WinSock::{AF_INET6, SOCKADDR_IN6},
-    System::IO::IO_STATUS_BLOCK,
+    System::{
+        Threading::{GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_HIGHEST},
+        IO::IO_STATUS_BLOCK,
+    },
 };
 
 const PAYLOAD: [u8; 32] = [0x20; 32];
@@ -51,15 +55,6 @@ thread_local! {
     static FINISHED: RefCell<Vec<(Box<Request>, Instant)>> = const { RefCell::new(Vec::new()) };
 }
 
-/// Requests that have ended since the last call, with their results.
-pub fn take_finished(mut each: impl FnMut(&Request, Outcome)) {
-    let done = FINISHED.with(|list| std::mem::take(&mut *list.borrow_mut()));
-    for (mut request, at) in done {
-        let outcome = request.outcome(at);
-        each(&request, outcome);
-    }
-}
-
 unsafe extern "system" fn finished(context: *mut c_void, _status: *mut IO_STATUS_BLOCK, _reserved: u32) {
     let now = Instant::now();
     // SAFETY: `context` is the pointer from `Box::into_raw` in `send`, and Windows calls once per request.
@@ -70,20 +65,40 @@ unsafe extern "system" fn finished(context: *mut c_void, _status: *mut IO_STATUS
 pub struct Echo {
     v4: HANDLE,
     v6: HANDLE,
+    wake: Wake,
+    timer: Timer,
 }
 
 impl Echo {
-    pub fn open() -> io::Result<Self> {
+    /// Belongs to the calling thread from now on: that is where Windows delivers the answers.
+    pub fn open(wake: Wake) -> io::Result<Self> {
         // SAFETY: Both calls have no preconditions.
         let (v4, v6) = unsafe { (IcmpCreateFile(), Icmp6CreateFile()) };
         if v4 == INVALID_HANDLE_VALUE {
             return Err(io::Error::last_os_error());
         }
-        Ok(Self { v4, v6 })
+        // SAFETY: Applies to the calling thread. Answers should be timed even if the computer is busy.
+        unsafe { SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST) };
+        let timer = Timer::new();
+        Ok(Self { v4, v6, wake, timer })
+    }
+
+    /// Requests that have ended since the last call, with their results.
+    pub fn take_finished(&mut self, mut each: impl FnMut(&Request, Outcome)) {
+        let done = FINISHED.with(|list| std::mem::take(&mut *list.borrow_mut()));
+        for (mut request, at) in done {
+            let outcome = request.outcome(at);
+            each(&request, outcome);
+        }
+    }
+
+    /// Returns at `until`, when somebody rings or after an answer, whichever comes first.
+    pub fn wait(&self, until: Option<Instant>) {
+        self.timer.wait(&self.wake, until);
     }
 
     /// Sends a probe. `Err` means it did not leave the computer; then there is no later result either.
-    pub fn send(&self, owner: u64, round: u32, probe: Probe, to: Address, timeout_ms: u32) -> Result<(), Outcome> {
+    pub fn send(&mut self, owner: u64, round: u32, probe: Probe, to: Address, timeout_ms: u32) -> Result<(), Outcome> {
         let options = IP_OPTION_INFORMATION {
             Ttl: match probe {
                 Probe::Station(ttl) => ttl,

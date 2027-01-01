@@ -4,12 +4,23 @@ use std::{io::Write, path::PathBuf, sync::Arc, thread, time::Duration};
 
 use glowping_core::{clean_target, Format};
 use serde::Serialize;
-use windows_sys::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
 
 use crate::{
     measure::{Measure, INTERVAL},
     settings::Settings,
+    system::console,
 };
+
+const FORBIDDEN: &str = "\
+This system does not allow normal users to ping. To allow it, once and for all:
+
+  echo 'net.ipv4.ping_group_range = 0 2147483647' | sudo tee /etc/sysctl.d/60-ping.conf
+  sudo sysctl -p /etc/sysctl.d/60-ping.conf
+
+Or start glowping as root.";
+
+/// Rounds for a report if nothing else is said.
+const CYCLES: u32 = 20;
 
 const HELP: &str = "\
 Shows where a connection loses packets.
@@ -35,6 +46,46 @@ The options of WinMTR (--size, --maxLRU) are accepted and ignored.
 Exit code of --report: 0 target answers, 1 it does not or was not found, 2 wrong usage.
 ";
 
+/// Under Linux the program with a window can do without one as well.
+pub fn help() -> String {
+    if cfg!(windows) {
+        return HELP.into();
+    }
+    HELP.replace(
+        "  glowping github.com --report ",
+        "  glowping github.com -t              measures and shows the table live in the terminal\n  glowping github.com --report ",
+    )
+    .replace(
+        "  -4, -6  ",
+        "  -t, --terminal         show the table live in the terminal, as happens without a desktop\n  -4, -6  ",
+    )
+    .replace("the look of Windows", "the usual look")
+}
+
+const TERMINAL_HELP: &str = "\
+Shows where a connection loses packets.
+
+Usage: glowping <target> [options]
+
+  glowping github.com                 measures and shows the table live
+  glowping github.com --report        measures 20 rounds and prints a table
+
+Options:
+  -4, -6                 use IPv4 or IPv6
+  -r, --report           print a table at the end instead of showing it live
+  -c, --cycles <number>  rounds for --report (default: 20)
+  -i, --interval <sec>   seconds between two rounds (default: 1)
+  -n, --numeric          addresses instead of names in the table
+  -f, --format <format>  text, csv, json or html, for --report
+  -o, --output <file>    write to a file; its extension also decides the format
+      --update           get the newest version of Glowping
+  -h, --help             this text
+  -V, --version          version
+
+Keys: q quit, n names or addresses, r start again, 4 and 6 change the IP version.
+Exit code: 0 target answers, 1 it does not or was not found, 2 wrong usage.
+";
+
 /// A target from the command line.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct Open {
@@ -45,11 +96,36 @@ pub struct Open {
 #[derive(Debug, PartialEq)]
 pub enum Wish {
     Window(Option<Open>),
+    /// Show the table in the terminal as it develops.
+    Live(Live),
     Report(Order),
     Print(String),
     Wrong(String),
+    /// Get the newest version. Only the program for terminals does that here, the other one has a button for it.
+    Update,
     /// Glowping is about to be removed from this computer.
     Uninstall,
+}
+
+#[derive(Debug, PartialEq)]
+pub struct Live {
+    pub open: Open,
+    pub interval: Duration,
+    /// Addresses instead of names.
+    pub numeric: bool,
+}
+
+impl From<&Live> for Order {
+    fn from(live: &Live) -> Self {
+        Self {
+            open: live.open.clone(),
+            cycles: CYCLES,
+            interval: live.interval,
+            numeric: live.numeric,
+            format: Format::Text,
+            output: None,
+        }
+    }
 }
 
 #[derive(Debug, PartialEq)]
@@ -62,15 +138,26 @@ pub struct Order {
     output: Option<PathBuf>,
 }
 
-/// `args` without the name of the program.
+/// What the program with a window should do. `args` without the name of the program.
 pub fn understand(args: impl Iterator<Item = String>) -> Wish {
+    parse(args, true)
+}
+
+/// What the program without a window should do.
+pub fn understand_terminal(args: impl Iterator<Item = String>) -> Wish {
+    parse(args, false)
+}
+
+fn parse(args: impl Iterator<Item = String>, window: bool) -> Wish {
+    let explanation = || if window { help() } else { TERMINAL_HELP.into() };
     // `--cycles=5` is the same as `--cycles 5`.
     let split = |arg: String| match arg.split_once('=') {
         Some((name, value)) if name.starts_with("--") => vec![name.to_string(), value.to_string()],
         _ => vec![arg],
     };
     let mut args = args.flat_map(split).collect::<Vec<_>>().into_iter();
-    let (mut host, mut v6, mut report, mut cycles, mut interval, mut numeric, mut format, mut output) = (None, false, false, 20, INTERVAL, false, None, None);
+    let mut live = false;
+    let (mut host, mut v6, mut report, mut cycles, mut interval, mut numeric, mut format, mut output) = (None, false, false, CYCLES, INTERVAL, false, None, None);
     while let Some(arg) = args.next() {
         let mut number = |least: f64, most: f64| {
             let value = args
@@ -81,9 +168,11 @@ pub fn understand(args: impl Iterator<Item = String>) -> Wish {
         };
         match arg.as_str() {
             // Read by `main` itself.
-            "--no-theme" => {}
-            "--uninstall" => return Wish::Uninstall,
-            "-h" | "--help" | "/?" => return Wish::Print(HELP.into()),
+            "--no-theme" if window => {}
+            "-t" | "--terminal" if window && cfg!(target_os = "linux") => live = true,
+            "--update" if !window => return Wish::Update,
+            "--uninstall" if window => return Wish::Uninstall,
+            "-h" | "--help" | "/?" => return Wish::Print(explanation()),
             "-V" | "--version" => return Wish::Print(format!("Glowping {}\n", env!("CARGO_PKG_VERSION"))),
             "-4" => v6 = false,
             "-6" => v6 = true,
@@ -115,10 +204,18 @@ pub fn understand(args: impl Iterator<Item = String>) -> Wish {
         }
     }
     let open = host.map(|host| Open { host, v6 });
-    if !report {
+    if !report && !live && window {
         return Wish::Window(open);
     }
-    let Some(open) = open else { return Wish::Wrong("--report needs a target.".into()) };
+    let open = match open {
+        Some(open) => open,
+        None if report => return Wish::Wrong("--report needs a target.".into()),
+        // Started without anything: how does this work?
+        None => return Wish::Print(explanation()),
+    };
+    if !report && output.is_none() && format.is_none() {
+        return Wish::Live(Live { open, interval, numeric });
+    }
     let by_file = output.as_ref().and_then(|file| Format::from_extension(file.extension()?.to_str()?));
     Wish::Report(Order {
         open,
@@ -128,12 +225,6 @@ pub fn understand(args: impl Iterator<Item = String>) -> Wish {
         format: format.or(by_file).unwrap_or(Format::Text),
         output,
     })
-}
-
-/// A program with a window has no console of its own. Connects to the one it was called from, if there is one.
-fn console() {
-    // SAFETY: No preconditions. Redirected output stays redirected.
-    unsafe { AttachConsole(ATTACH_PARENT_PROCESS) };
 }
 
 pub fn print(text: &str, error: bool) {
@@ -146,16 +237,23 @@ pub fn print(text: &str, error: bool) {
     };
 }
 
+/// Explains why nothing can be measured. Returns the exit code.
+pub fn failed(error: &std::io::Error) -> i32 {
+    if cfg!(target_os = "linux") && error.kind() == std::io::ErrorKind::PermissionDenied {
+        eprintln!("{FORBIDDEN}");
+    } else {
+        eprintln!("{error}");
+    }
+    1
+}
+
 pub fn report(order: &Order) -> i32 {
     console();
     let settings = Arc::new(Settings::load(None));
     let texts = settings.texts();
     let measure = match Measure::new(settings, None) {
         Ok(measure) => measure,
-        Err(error) => {
-            eprintln!("{error}");
-            return 1;
-        }
+        Err(error) => return failed(&error),
     };
     let started = match measure.start(&order.open.host, order.open.v6, order.interval, None) {
         Ok(started) => started,
@@ -180,6 +278,9 @@ pub fn report(order: &Order) -> i32 {
     let mut text = report.write(order.format, &texts);
     if order.format == Format::Text {
         text += &format!("   {} {}\r\n", report.statement.title, report.statement.text);
+    }
+    if cfg!(not(windows)) && order.format == Format::Text {
+        text = text.replace("\r\n", "\n");
     }
     let written = match &order.output {
         Some(file) => std::fs::write(file, text),
@@ -232,6 +333,24 @@ mod tests {
             })
         ));
         assert!(matches!(parse("--help"), Wish::Print(_)));
+    }
+
+    #[test]
+    fn without_a_window_the_table_is_live() {
+        let parse = |line: &str| understand_terminal(line.split_whitespace().map(String::from));
+        let live = Live {
+            open: open("github.com", true),
+            interval: Duration::from_millis(500),
+            numeric: true,
+        };
+        assert_eq!(parse("github.com -6 -i 0.5 -n"), Wish::Live(live));
+        assert!(matches!(parse("github.com -r"), Wish::Report(Order { cycles: 20, .. })));
+        assert!(
+            matches!(parse("github.com -o a.json"), Wish::Report(Order { format: Format::Json, .. })),
+            "a file means a report"
+        );
+        assert!(matches!((parse(""), parse("--help")), (Wish::Print(a), Wish::Print(b)) if a == b && a.contains("Keys:")));
+        assert!(matches!((parse("-r"), parse("--no-theme x")), (Wish::Wrong(_), Wish::Wrong(_))));
     }
 
     #[test]

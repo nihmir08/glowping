@@ -4,6 +4,13 @@
     "decimal": ",",
     "date": "{day}/{month}/{year}, {time}"
   },
+  "linux": {
+    "notify": "Notificación de escritorio",
+    "notifyOff": "Las notificaciones están desactivadas en el sistema, así que no aparecerá nada.",
+    "openWindows": "Abrir la configuración del sistema",
+    "themeWindows": "Predeterminado",
+    "likeWindows": "Como el sistema"
+  },
   "ui": {
     "back": "Atrás",
     "minimize": "Minimizar",
@@ -159,6 +166,7 @@
     "background": "Segundo plano",
     "keepMeasuring": "Seguir midiendo en segundo plano",
     "keepMeasuringWhy": "Después de cerrar la ventana, Glowping sigue midiendo. Un icono junto al reloj la vuelve a abrir.",
+    "keepMeasuringAgain": "Después de cerrar la ventana, Glowping sigue midiendo. Al iniciarlo de nuevo, se vuelve a abrir.",
     "onTrouble": "Cuando hay problemas",
     "notify": "Notificación de Windows",
     "notifyWhy": "Cuando empieza un problema y cuando termina. No mientras Glowping esté en primer plano.",
@@ -322,6 +330,7 @@
     "updateTroubles": {
       "offline": "No se puede acceder a GitHub en este momento. Inténtalo más tarde.",
       "locked": "Glowping no puede escribir en su carpeta. Muévela a otro lugar.",
+      "canceled": "La instalación se ha cancelado.",
       "failed": "No ha funcionado. Descarga la nueva versión desde GitHub."
     },
     "terminal": "Comando en el terminal",
@@ -469,8 +478,19 @@
     "background": {
       "title": "Glowping sigue midiendo",
       "text": "Un clic en el icono junto al reloj lo vuelve a abrir.",
+      "again": "Al iniciarlo de nuevo, la ventana se vuelve a abrir.",
       "open": "Abrir",
       "quit": "Salir"
+    },
+    "ping": {
+      "title": "Glowping todavía no puede enviar pings aquí",
+      "text": "Este sistema solo lo permite a los administradores. Puedes permitirlo una vez para todos. El sistema te pedirá la contraseña.",
+      "allow": "Permitir",
+      "failed": "No ha funcionado. En un terminal puedes hacerlo así:"
+    },
+    "small": {
+      "title": "Aquí la ventana pequeña no se queda encima por sí sola",
+      "text": "Haz clic en ella con el botón derecho y elige «Siempre encima»."
     },
     "discord": {
       "title": "Glowping está conectado",

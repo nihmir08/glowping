@@ -2,6 +2,7 @@
   import { listen } from '@tauri-apps/api/event';
   import { getCurrentWindow } from '@tauri-apps/api/window';
   import { onMount } from 'svelte';
+  import { boot, type WindowButton } from './core';
   import { condition } from './status';
   import { desk, type Tab } from './tabs.svelte';
   import { t } from './text.svelte';
@@ -29,7 +30,24 @@
   }
 </script>
 
+{#snippet controls(names: WindowButton[])}
+  {#if names.length}
+    <div class="controls">
+      {#each names as name (name)}
+        {#if name === 'minimize'}
+          <button aria-label={t.minimize} onclick={() => win.minimize()}>&#xE921;</button>
+        {:else if name === 'maximize'}
+          <button class={maximizeState} aria-label={maximized ? t.restore : t.maximize} onclick={() => win.toggleMaximize()}>{maximized ? '\uE923' : '\uE922'}</button>
+        {:else}
+          <button class="close" aria-label={t.close} onclick={() => win.close()}>&#xE8BB;</button>
+        {/if}
+      {/each}
+    </div>
+  {/if}
+{/snippet}
+
 <header data-tauri-drag-region class={{ inactive: !focused }}>
+  {@render controls(boot.buttons.left)}
   {#if desk.canGoBack}
     <button class="back" aria-label={t.back} title={t.back} onclick={() => desk.back()}><span class="icon small">&#xE72B;</span></button>
   {/if}
@@ -59,11 +77,7 @@
   {#if updates.newer}
     <button class="newer" title={t.updateTitle(updates.newer.version)} onclick={() => (updates.open = true)}><span class="icon small" aria-hidden="true">&#xE896;</span>{t.updateReady}</button>
   {/if}
-  <div class="controls">
-    <button aria-label={t.minimize} onclick={() => win.minimize()}>&#xE921;</button>
-    <button class={maximizeState} aria-label={maximized ? t.restore : t.maximize} onclick={() => win.toggleMaximize()}>{maximized ? '\uE923' : '\uE922'}</button>
-    <button class="close" aria-label={t.close} onclick={() => win.close()}>&#xE8BB;</button>
-  </div>
+  {@render controls(boot.buttons.right)}
 </header>
 
 <style>
@@ -234,6 +248,26 @@
   .controls .close:hover {
     background: var(--close-hover);
     color: #fff;
+  }
+
+  /* Linux desktops have round buttons in the middle of the bar. */
+  :global([data-system='linux']) .controls {
+    align-self: center;
+    gap: 6px;
+    padding: 0 10px;
+  }
+
+  :global([data-system='linux']) .controls button {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--subtle);
+    line-height: 28px;
+  }
+
+  :global([data-system='linux']) .controls button:hover {
+    background: var(--divider);
+    color: inherit;
   }
 
   button:focus-visible {

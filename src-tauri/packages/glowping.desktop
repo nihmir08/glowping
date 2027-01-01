@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Glowping
+GenericName=Network Diagnostics
+GenericName[de]=Netzwerkdiagnose
+Comment=Shows where a connection loses packets
+Comment[de]=Zeigt, wo eine Verbindung Pakete verliert
+Comment[es]=Muestra dónde pierde paquetes una conexión
+Comment[fr]=Montre où une connexion perd des paquets
+Comment[pl]=Pokazuje, gdzie połączenie gubi pakiety
+Comment[tr]=Bir bağlantının paketleri nerede kaybettiğini gösterir
+Keywords=ping;traceroute;mtr;winmtr;network;latency;
+Exec={{exec}}{{exec_arg}}
+Icon={{icon}}
+Categories=Network;Monitor;
+StartupNotify=true
+StartupWMClass=glowping

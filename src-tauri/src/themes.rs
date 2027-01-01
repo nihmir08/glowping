@@ -11,10 +11,13 @@ use std::{
     time::{Duration, SystemTime},
 };
 
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 use tauri::{AppHandle, Emitter, Manager, Theme};
 
-use crate::{settings::Settings, Folder};
+use crate::{
+    settings::{Mode, Settings},
+    Folder,
+};
 
 /// File name and content, as in the folder `themes` of the project.
 const INCLUDED: [(&str, &str); 3] = [
@@ -30,19 +33,10 @@ const INTERVAL: Duration = Duration::from_secs(1);
 /// Set with `--no-theme`, in case a theme has made everything unreadable.
 pub static PLAIN: AtomicBool = AtomicBool::new(false);
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Mode {
-    Dark,
-    Light,
-}
-
-impl From<Mode> for Theme {
-    fn from(mode: Mode) -> Self {
-        match mode {
-            Mode::Dark => Self::Dark,
-            Mode::Light => Self::Light,
-        }
+pub fn native(mode: Mode) -> Theme {
+    match mode {
+        Mode::Dark => Theme::Dark,
+        Mode::Light => Theme::Light,
     }
 }
 
@@ -187,7 +181,7 @@ pub fn current(app: &AppHandle) -> Look {
 pub fn apply(app: &AppHandle) {
     let look = current(app);
     if let Some(window) = app.get_webview_window("main") {
-        let _ = window.set_theme(look.mode.map(Into::into));
+        let _ = window.set_theme(look.mode.map(native));
         let _ = window.emit("look", look);
     }
 }

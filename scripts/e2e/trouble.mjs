@@ -1,7 +1,7 @@
 // Shows made-up trouble: table, route, board, picture, history.
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { open, shots, sleep } from '../harness.mjs';
+import { linux, open, outside, shots, sleep } from '../harness.mjs';
 import { count, finish, menuOf, ok, rows, stations, statement, table, trouble } from './common.mjs';
 
 const app = await open();
@@ -81,6 +81,12 @@ await app.key('Escape', 27);
 ok('Escape closes the menu', (await app.until(`!document.querySelector('.flyout')`, 500)) !== null);
 await app.js(`document.querySelector('.trigger').blur()`);
 await menu('Teilen', 'Als Bild');
+if (linux) {
+  // There the picture goes through the core, so this looks into the real clipboard.
+  await app.until(`document.querySelector('.notice')`, 3000);
+  const picture = Buffer.from(outside('clipboard', '-Type', 'image/png'), 'latin1');
+  await app.js(`(window.picture = ${JSON.stringify(`data:image/png;base64,${picture.toString('base64')}`)}, 0)`);
+}
 ok('copies a picture', (await app.until(`window.picture?.length > 20000 && document.querySelector('.notice')?.textContent.includes('Zwischenablage')`, 3000)) !== null, await app.js(`JSON.stringify([window.picture?.length, document.querySelector('.notice')?.textContent, !!document.querySelector('.flyout')])`));
 const drawn = await app.js('window.drawn.join("|")');
 ok('the picture hides the own addresses', !/203\.0\.113\.[12]\b|router\.example|secret-line/.test(drawn) && drawn.includes('203.0.113.3') && drawn.includes('|Heimnetz|'));

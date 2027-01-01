@@ -9,6 +9,9 @@
   onMount(() => dialog.showModal());
 </script>
 
+<!-- Newer webviews close it with Escape even if `cancel` is prevented, unless the user has clicked just before. -->
+<svelte:window onkeydowncapture={(event) => !closable && event.key === 'Escape' && event.preventDefault()} />
+
 <dialog bind:this={dialog} {onclose} oncancel={(event) => !closable && event.preventDefault()} aria-label={title}>
   <div class="content">
     <h2>{title}</h2>

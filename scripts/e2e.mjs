@@ -17,7 +17,13 @@ const run = (part) =>
     });
   });
 
-const results = await Promise.all((wanted.length ? wanted : PARTS).map(run));
+// Under Linux every part needs a whole desktop, drawn without a graphics card: that is too much for all at once.
+const queue = wanted.length ? wanted : [...PARTS];
+const results = [];
+const lane = async () => {
+  while (queue.length) results.push(await run(queue.shift()));
+};
+await Promise.all(Array.from({ length: process.platform === 'linux' ? 3 : PARTS.length }, lane));
 const sum = (key) => results.reduce((all, one) => all + one[key], 0);
 const broken = results.filter(({ code }) => code !== 0).map(({ part }) => part);
 console.log(`\n${sum('passed')} passed, ${sum('failed')} failed${broken.length ? ` in ${broken.join(', ')}` : ''}, ${Math.round((performance.now() - began) / 1000)} s`);

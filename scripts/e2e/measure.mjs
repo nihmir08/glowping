@@ -1,7 +1,7 @@
 // Measures for real: start page, route, verdict, history, language, restart.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { open, outside, sleep, work } from '../harness.mjs';
+import { linux, open, outside, places, plasma, sleep, work } from '../harness.mjs';
 import { button, cell, count, finish, last, menuOf, ok, statement } from './common.mjs';
 
 let app = await open();
@@ -10,19 +10,31 @@ ok('start page appears', (await app.until(`document.querySelector('h1')?.textCon
 ok('cursor is in the field', await app.js(`document.activeElement?.tagName === 'INPUT'`));
 ok('nothing measures by itself', (await app.js(count)) === 0);
 ok('suggestions on the first start', (await app.js(`document.querySelectorAll('.suggestion').length`)) === 3);
-ok('accent color comes from Windows', /^#[0-9a-f]{6}$/.test(await app.js(`document.documentElement.style.getPropertyValue('--system-accent-dark')`)));
+ok('accent color comes from the system', /^#[0-9a-f]{6}$/.test(await app.js(`document.documentElement.style.getPropertyValue('--system-accent-dark')`)));
 await app.shot('start');
-const [r, g, b] = outside('background', '-Id', app.pid).split(' ').map(Number);
-const dark = await app.js(`matchMedia('(prefers-color-scheme: dark)').matches`);
-ok('Windows paints the background', dark ? Math.max(r, g, b) < 100 : Math.min(r, g, b) > 180 && r + g + b < 765, `${dark ? 'dark' : 'light'}, ${r} ${g} ${b}`);
-const pressed = outside('maximize', '-Id', app.pid);
-ok('maximize button belongs to Windows and works', pressed === 'hit 9, on top True, maximized True, maximized False', pressed);
+if (linux) {
+  const radius = `getComputedStyle(document.body).borderTopLeftRadius`;
+  const maximize = () => app.js(`window.__TAURI_INTERNALS__.invoke('plugin:window|toggle_maximize')`);
+  ok('the corners are round', (await app.js(radius)) === '12px');
+  // The old way they come from a service that this bare desktop does not have.
+  if (!places) ok('only the buttons the desktop wants', (await app.js(`[...document.querySelectorAll('.controls button')].map((e) => e.getAttribute('aria-label')).join()`)) === (plasma ? 'Minimieren,Maximieren,Schließen' : 'Schließen'));
+  await maximize();
+  ok('maximized they are square', (await app.until(`${radius} === '0px'`, 2000)) !== null && outside('shape', '-Id', app.pid).includes('maximized'), outside('shape', '-Id', app.pid));
+  await maximize();
+  ok('and round again', (await app.until(`${radius} === '12px'`, 2000)) !== null);
+} else {
+  const [r, g, b] = outside('background', '-Id', app.pid).split(' ').map(Number);
+  const dark = await app.js(`matchMedia('(prefers-color-scheme: dark)').matches`);
+  ok('Windows paints the background', dark ? Math.max(r, g, b) < 100 : Math.min(r, g, b) > 180 && r + g + b < 765, `${dark ? 'dark' : 'light'}, ${r} ${g} ${b}`);
+  const pressed = outside('maximize', '-Id', app.pid);
+  ok('maximize button belongs to Windows and works', pressed === 'hit 9, on top True, maximized True, maximized False', pressed);
+}
 
 // ---------------------------------------------------------------- Measuring
 await app.type('https://github.com/WinMTR/WinMTR-Official/');
 await app.key('Enter', 13, 0, '\r');
 const seen = await app.until(`${last(2)} === '0 %' && ${count} >= 3`);
-ok('route is there at once', seen !== null && seen < 500, `${seen} ms after Enter, ${await app.js(count)} stations`);
+ok('route is there at once', seen !== null && seen < (linux ? 1000 : 500), `${seen} ms after Enter, ${await app.js(count)} stations`);
 ok('host name was taken out of the address', (await app.js(`document.querySelector('input').value`)) === 'github.com');
 ok('router has a name', (await app.until(`!/^[0-9.]+$/.test(${cell(0, 1)}.split(/\\s/)[0])`, 4000)) !== null, 'name instead of address');
 await sleep(6000);
@@ -39,6 +51,8 @@ ok('nothing is cut off', await app.js(`(() => { const f = document.querySelector
 // ---------------------------------------------------------------- Stopping, switching, starting again
 await app.click('.act');
 ok('stops at once', (await app.until(`${button} === 'Starten' && document.querySelector('footer').textContent.includes('Angehalten')`, 300)) !== null);
+// What was on its way still counts.
+await sleep(300);
 const frozen = await app.js(last(3));
 await sleep(1500);
 ok('table stays and stands still', (await app.js(last(3))) === frozen);
@@ -50,7 +64,8 @@ await app.type('one.one.one.one');
 ok('a different target turns the button into Start', (await app.until(`${button} === 'Starten'`, 300)) !== null);
 await app.key('Enter', 13, 0, '\r');
 ok('second target', (await app.until(`${last(1)}?.startsWith('one.one.one.one') && ${last(2)} === '0 %'`)) !== null);
-ok('stations carry the name of their network', await app.js(`[...document.querySelectorAll('.line .name')].some((e, i, all) => e.textContent === 'Cloudflare' || all.length < 3)`), await app.js(`[...document.querySelectorAll('.line .name')].map((e) => e.textContent).join(', ')`));
+// The target may answer before the stations on the way do.
+ok('stations carry the name of their network', (await app.until(`[...document.querySelectorAll('.line .name')].some((e, i, all) => e.textContent === 'Cloudflare' || all.length < 3)`, 2000)) !== null, await app.js(`[...document.querySelectorAll('.line .name')].map((e) => e.textContent).join(', ')`));
 ok('compares with a well-known server', (await app.until(`/^Vergleich: Quad9 \\d+,\\d ms$/.test(document.querySelector('.comparison')?.textContent.trim())`)) !== null, await app.js(`document.querySelector('.comparison')?.textContent.trim()`));
 ok('says how long until the verdict', await app.js(`/^Noch \\d+ Sekunden bis zum Ergebnis/.test(document.querySelector('.info span:last-child').textContent)`));
 await app.js(`navigator.clipboard.writeText = (text) => { window.copied = text; return Promise.resolve() }`);
@@ -122,13 +137,16 @@ await sleep(1200);
 await app.shot('light');
 await app.key('1', 49, 2);
 await app.until(`${count} >= 3`, 1000);
-outside('minimize', '-Id', app.pid);
-const quiet = Number(await app.js(last(3)));
-await sleep(2500);
-const still = Number(await app.js(last(3)));
-outside('restore', '-Id', app.pid);
-const caught = await app.until(`Number(${last(3)}) >= ${quiet + 3}`, 1500);
-ok('a minimized window rests and catches up afterwards', still - quiet <= 1 && caught !== null, `${quiet}, ${still}, then ${await app.js(last(3))}`);
+// Wayland does not tell programs that they are minimized.
+if (places) {
+  outside('minimize', '-Id', app.pid);
+  const quiet = Number(await app.js(last(3)));
+  await sleep(2500);
+  const still = Number(await app.js(last(3)));
+  outside('restore', '-Id', app.pid);
+  const caught = await app.until(`Number(${last(3)}) >= ${quiet + 3}`, 1500);
+  ok('a minimized window rests and catches up afterwards', still - quiet <= 1 && caught !== null, `${quiet}, ${still}, then ${await app.js(last(3))}`);
+}
 await app.key('ArrowLeft', 37, 1);
 ok('back to the start with results', (await app.until(`/\\d ms, kein Verlust/.test(document.querySelector('.entry')?.textContent)`)) !== null, await app.js(`document.querySelector('.entry').textContent.trim()`));
 await app.shot('start-light');
@@ -151,6 +169,7 @@ await app.key('m', 77, 2);
 await app.until(`document.querySelector('.mini')`, 2000);
 ok('closes as a small window while measuring', (await app.close()) === 0);
 const [place, small2] = ['window', 'mini'].map((name) => JSON.parse(readFileSync(join(work, 'data', `${name}.json`), 'utf8')));
-ok('and keeps both places', before.startsWith(`${place.width}x${place.height} at ${place.x},${place.y}`) && small2.width === Math.round(380 * scale), JSON.stringify([place, small2]));
+// Under Wayland only the desktop knows where a window is.
+ok('and keeps both places', before.startsWith(`${place.width}x${place.height} at ${places ? `${place.x},${place.y}` : ''}`) && small2.width === Math.round(380 * scale), JSON.stringify([place, small2]));
 
 finish();

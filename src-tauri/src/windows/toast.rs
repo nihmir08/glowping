@@ -20,9 +20,10 @@ use windows_sys::Win32::{
     UI::{Shell::ShellExecuteW, WindowsAndMessaging::SW_SHOWNORMAL},
 };
 
-use crate::{registry, window};
+use super::registry;
+use crate::window;
 
-const ICON: &[u8] = include_bytes!("../icons/128x128.png");
+const ICON: &[u8] = include_bytes!("../../icons/128x128.png");
 /// A message that was not noticed for a day is no news any more.
 const EXPIRES: i64 = 86_400 * 10_000_000;
 /// Set by tests: the message goes straight to the notification center instead of disturbing somebody.
@@ -85,6 +86,14 @@ pub fn forget(id: &str) {
         registry::remove(HKEY_CURRENT_USER, &key);
     }
 }
+
+/// Only needed where there are no icons next to the clock.
+pub fn stand_in(_: &AppHandle, _title: &str, _text: &str, _tag: &str, _open: &str, _quit: &str) -> windows::core::Result<()> {
+    Ok(())
+}
+
+/// Messages of this kind may stay in the notification center.
+pub fn take_back(_: &str) {}
 
 fn escape(text: &str) -> String {
     text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")

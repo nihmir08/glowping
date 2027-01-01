@@ -1,4 +1,4 @@
-import { report, save } from './core';
+import { boot, copyPicture as handOver, report, save } from './core';
 import type { Shown } from './measurement.svelte';
 import { notice } from './message.svelte';
 import { picture } from './picture';
@@ -27,7 +27,9 @@ export const copyPicture = (shown: Shown) =>
     const canvas = picture(shown);
     if (!canvas) return;
     const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done));
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob! })]);
+    if (boot.system === 'linux') {
+      if (!(await handOver(await blob!.arrayBuffer()))) throw new Error('The picture was not accepted');
+    } else await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob! })]);
     return t.copiedNotice;
   });
 

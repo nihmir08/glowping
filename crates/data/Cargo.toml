@@ -5,8 +5,13 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 
+[features]
+default = ["history"]
+# The database for past measurements. The program for terminals does not keep any.
+history = ["dep:rusqlite"]
+
 [dependencies]
 glowping-core = { path = "../core" }
 maxminddb = { version = "0.35", features = ["mmap"] }
-rusqlite = { version = "0.40", features = ["bundled"] }
+rusqlite = { version = "0.40", features = ["bundled"], optional = true }
 serde.workspace = true

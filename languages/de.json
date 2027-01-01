@@ -4,6 +4,13 @@
     "decimal": ",",
     "date": "{day}.{month}.{year}, {time}"
   },
+  "linux": {
+    "notify": "Meldung auf dem Desktop",
+    "notifyOff": "Benachrichtigungen sind im System ausgeschaltet, deshalb erscheint nichts.",
+    "openWindows": "Systemeinstellungen öffnen",
+    "themeWindows": "Standard",
+    "likeWindows": "Wie das System"
+  },
   "ui": {
     "back": "Zurück",
     "minimize": "Minimieren",
@@ -159,6 +166,7 @@
     "background": "Hintergrund",
     "keepMeasuring": "Im Hintergrund weitermessen",
     "keepMeasuringWhy": "Nach dem Schließen des Fensters misst Glowping weiter. Ein Symbol neben der Uhr öffnet es wieder.",
+    "keepMeasuringAgain": "Nach dem Schließen des Fensters misst Glowping weiter. Ein erneuter Start öffnet es wieder.",
     "onTrouble": "Bei Störungen",
     "notify": "Windows-Meldung",
     "notifyWhy": "Wenn eine Störung beginnt und wenn sie vorbei ist. Nicht, solange Glowping im Vordergrund ist.",
@@ -322,6 +330,7 @@
     "updateTroubles": {
       "offline": "GitHub ist gerade nicht erreichbar. Versuche es später noch einmal.",
       "locked": "Glowping darf in seinen Ordner nicht schreiben. Verschiebe ihn an eine andere Stelle.",
+      "canceled": "Die Installation wurde abgebrochen.",
       "failed": "Das hat nicht geklappt. Lade die neue Version von GitHub herunter."
     },
     "terminal": "Befehl im Terminal",
@@ -469,8 +478,19 @@
     "background": {
       "title": "Glowping misst weiter",
       "text": "Ein Klick auf das Symbol neben der Uhr öffnet es wieder.",
+      "again": "Ein erneuter Start öffnet das Fenster wieder.",
       "open": "Öffnen",
       "quit": "Beenden"
+    },
+    "ping": {
+      "title": "Glowping darf hier noch nicht pingen",
+      "text": "Dieses System erlaubt das nur Administratoren. Du kannst es einmal für alle freigeben. Dafür fragt das System gleich nach deinem Passwort.",
+      "allow": "Erlauben",
+      "failed": "Das hat nicht geklappt. In einem Terminal geht es so:"
+    },
+    "small": {
+      "title": "Das kleine Fenster bleibt hier nicht von selbst vorn",
+      "text": "Klicke mit der rechten Maustaste darauf und wähle „Immer im Vordergrund“."
     },
     "discord": {
       "title": "Glowping ist verbunden",

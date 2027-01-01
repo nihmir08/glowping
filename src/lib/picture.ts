@@ -37,7 +37,7 @@ export function picture(shown: Shown) {
   const c = canvas.getContext('2d')!;
   c.scale(SCALE, SCALE);
   c.textBaseline = 'middle';
-  const font = (size: number, weight = 400) => (c.font = `${weight} ${size}px 'Segoe UI Variable Text', 'Segoe UI', sans-serif`);
+  const font = (size: number, weight = 400) => (c.font = `${weight} ${size}px 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif`);
   const write = (text: string, x: number, y: number, fill: string, align: CanvasTextAlign = 'left') => {
     c.fillStyle = fill;
     c.textAlign = align;

@@ -230,8 +230,15 @@ export interface Theme {
   mode: Mode | null;
 }
 
+export type WindowButton = 'minimize' | 'maximize' | 'close';
+
 interface Boot extends Wish {
   version: string;
+  system: 'windows' | 'linux';
+  /** The buttons of the window, in the order and on the side the system wants them. */
+  buttons: Record<'left' | 'right', WindowButton[]>;
+  /** There is a place for icons next to the clock. */
+  icons: boolean;
   mica: boolean;
   accent: Accent | null;
   recent: Recent[];
@@ -319,6 +326,8 @@ export const recent = () => invoke<Recent[]>('recent');
 export const forget = (host: string) => invoke<Recent[]>('forget', { host });
 export const report = (source: Source, format: 'text' | 'csv' | 'json' | 'html') => invoke<string | null>('report', { source, format });
 export const save = (source: Source) => invoke<boolean>('save', { source });
+/** Only under Linux, where the page cannot put pictures into the clipboard. */
+export const copyPicture = (png: ArrayBuffer) => invoke<boolean>('copy_picture', png);
 export const history = (filter: string, before?: number) => invoke<Entry[]>('history', { filter, before });
 export const past = (id: number) => invoke<Past | null>('past', { id });
 export const erase = (id?: number) => invoke<void>('erase', { id });

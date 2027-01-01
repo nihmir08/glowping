@@ -26,6 +26,21 @@ body {
   flex-direction: column;
 }
 
+/* Under Linux nobody else rounds the corners. At the edges of the screen they are square. */
+[data-system='linux'] {
+  --radius-window: 12px;
+}
+
+[data-system='linux'][data-square] {
+  --radius-window: 0px;
+}
+
+[data-system='linux'] body {
+  /* Otherwise its background would fill the corners as well. */
+  contain: paint;
+  border-radius: var(--radius-window);
+}
+
 button,
 input {
   font: inherit;

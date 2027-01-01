@@ -57,7 +57,7 @@ pub enum Outcome {
         answer: Answer,
     },
     Lost,
-    /// Windows did not even send it, e.g. without a network connection.
+    /// The system did not even send it, e.g. without a network connection.
     Failed,
 }
 
@@ -171,7 +171,7 @@ enum Near {
 pub struct Route {
     /// Address of this computer on the way to the target.
     own: Option<IpAddr>,
-    /// The first station, as Windows knows it from its routing table.
+    /// The first station, as the system knows it from its routing table.
     gateway: Option<IpAddr>,
     near: Near,
     stations: Vec<Station>,

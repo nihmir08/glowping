@@ -1,9 +1,13 @@
 //! Measuring goes on after the window was closed, if the user wants that. The window with its web view is really gone
 //! then, which saves most of the memory. An icon next to the clock brings it back, and only then it is there.
 
-use std::sync::{
-    atomic::{AtomicBool, Ordering},
-    Arc,
+use std::{
+    sync::{
+        atomic::{AtomicBool, Ordering},
+        Arc,
+    },
+    thread,
+    time::Duration,
 };
 
 use glowping_core::{Level, Seen};
@@ -14,7 +18,7 @@ use tauri::{
     AppHandle, Manager,
 };
 
-use crate::{measure::Measure, settings::Settings, store::Store, toast, window};
+use crate::{measure::Measure, settings::Settings, store::Store, system, toast, window};
 
 const TRAY: &str = "glowping";
 
@@ -33,16 +37,26 @@ fn say(app: &AppHandle, key: &str) -> String {
 /// brings the window back in any case.
 pub fn enter(app: &AppHandle) {
     app.state::<Background>().0.store(true, Ordering::Relaxed);
-    let _ = show_icon(app);
-    if app.state::<Arc<Settings>>().explain_background() {
-        let (title, text) = (say(app, "title"), say(app, "text"));
-        let _ = toast::show(app, &title, &text, "background", None, true);
+    let first = app.state::<Arc<Settings>>().explain_background();
+    if system::shows_icons() {
+        let _ = show_icon(app);
+        if first {
+            let _ = toast::show(app, &say(app, "title"), &say(app, "text"), TRAY, None, true);
+        }
+    } else {
+        let _ = toast::stand_in(app, &say(app, "title"), &say(app, "again"), TRAY, &say(app, "open"), &say(app, "quit"));
     }
+    // By then the window is really gone.
+    thread::spawn(|| {
+        thread::sleep(Duration::from_secs(3));
+        system::give_back_memory();
+    });
 }
 
 pub fn leave(app: &AppHandle) {
     app.state::<Background>().0.store(false, Ordering::Relaxed);
     app.remove_tray_by_id(TRAY);
+    toast::take_back(TRAY);
 }
 
 fn show_icon(app: &AppHandle) -> tauri::Result<()> {
@@ -50,6 +64,8 @@ fn show_icon(app: &AppHandle) -> tauri::Result<()> {
     let quit = MenuItem::with_id(app, "quit", say(app, "quit"), true, None::<&str>)?;
     let mut tray = TrayIconBuilder::with_id(TRAY)
         .tooltip("Glowping")
+        // What KDE calls it in its list of icons.
+        .title("Glowping")
         .menu(&Menu::with_items(app, &[&open, &quit])?)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| match event.id().as_ref() {
@@ -82,7 +98,7 @@ pub fn finish_all(app: &AppHandle) {
     leave(app);
 }
 
-fn quit_all(app: &AppHandle) {
+pub fn quit_all(app: &AppHandle) {
     finish_all(app);
     app.exit(0);
 }
@@ -99,7 +115,9 @@ pub fn reflect(app: &AppHandle, all: &[Seen]) {
         },
         |seen| seen.statement.title.clone(),
     );
-    let _ = tray.set_tooltip(Some(format!("Glowping\n{state}")));
+    // Under Linux the name of the program stands above it anyway.
+    let hint = if cfg!(windows) { format!("Glowping\n{state}") } else { state };
+    let _ = tray.set_tooltip(Some(hint));
     if let Some(icon) = app.default_window_icon() {
         let _ = tray.set_icon(Some(with_dot(icon, level)));
     }

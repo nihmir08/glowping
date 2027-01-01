@@ -1,7 +1,7 @@
 // Several targets: tabs, board, small window, saving.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { again, open, outside, sleep, work } from '../harness.mjs';
+import { again, linux, open, outside, places, plasma, sleep, work } from '../harness.mjs';
 import { count, finish, last, menuOf, ok } from './common.mjs';
 
 const app = await open();
@@ -56,7 +56,9 @@ const full = outside('shape', '-Id', app.pid);
 await app.key('m', 77, 2);
 const shrunk = await app.until(`document.querySelectorAll('.mini .row').length === 3`, 2000);
 const small = outside('shape', '-Id', app.pid);
-ok('Ctrl+M makes the window small and keeps it on top', shrunk !== null && small.startsWith(`${Math.round(380 * scale)}x${Math.round(164 * scale)} `) && small.includes('on top') && small.includes('no maximize'), small);
+// Wayland does not let programs put themselves on top. KDE does it when asked, elsewhere Glowping explains how to do it.
+if (!places && !plasma) ok('says how to keep it on top', outside('messages').includes('Immer im Vordergrund'), outside('messages'));
+ok('Ctrl+M makes the window small and keeps it on top', shrunk !== null && small.startsWith(`${Math.round(380 * scale)}x${Math.round(164 * scale)} `) && ((!places && !plasma) || small.includes('on top')) && (linux || small.includes('no maximize')), small);
 await sleep(1300);
 ok('nothing is cut off in the small window', await app.js(`(() => { const m = document.querySelector('.mini'); return m.scrollHeight <= m.clientHeight && m.scrollWidth <= m.clientWidth && document.body.scrollHeight <= innerHeight })()`), await app.js(`document.querySelector('.mini').innerText.replaceAll(/\\s+/g, ' ')`));
 await app.shot('mini');
@@ -82,10 +84,18 @@ await app.js(`[...document.querySelectorAll('.choose')].find((e) => e.title === 
 await app.until(`${last(1)}?.startsWith('127.0.0.1')`, 1000);
 
 const csv = join(work, 'bericht.csv');
-await app.key('s', 83, 2);
-const suggested = outside('save', '-Id', app.pid, '-File', csv);
-ok('saves through the dialog of Windows', (await app.until(`document.querySelector('.notice')?.textContent === 'Gespeichert'`, 4000)) !== null && readFileSync(csv, 'utf8').startsWith('\ufeffNr.;Name;'), suggested);
-ok('suggests a sensible file name', /^127\.0\.0\.1 \d{4}-\d\d-\d\d \d\d-\d\d(\.html)?$/.test(suggested), suggested);
+// There the dialog cannot be controlled from outside yet.
+if (!plasma) {
+  await app.key('s', 83, 2);
+  const suggested = outside('save', '-Id', app.pid, '-File', csv);
+  ok('saves through the dialog of the system', (await app.until(`document.querySelector('.notice')?.textContent === 'Gespeichert'`, 4000)) !== null && readFileSync(csv, 'utf8').startsWith('\ufeffNr.;Name;'), suggested);
+  ok('suggests a sensible file name', /^127\.0\.0\.1 \d{4}-\d\d-\d\d \d\d-\d\d(\.html)?$/.test(suggested), suggested);
+  if (linux) {
+    await app.key('s', 83, 2);
+    const other = join(work, outside('save', '-Id', app.pid, '-File', '', '-Kind', 1).replace('.html', '.csv'));
+    ok('another kind of file changes the ending', (await app.until(`document.querySelector('.notice')?.textContent === 'Gespeichert'`, 4000)) !== null && existsSync(other) && readFileSync(other, 'utf8').startsWith('\ufeffNr.;Name;'), other);
+  }
+}
 await app.key('w', 87, 2);
 await app.key('w', 87, 2);
 ok('Ctrl+W closes tabs', (await app.until(`document.querySelectorAll('.tab').length === 0 && document.querySelector('.name')`, 1000)) !== null);

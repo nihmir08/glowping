@@ -117,7 +117,7 @@
 
     <h2>{t.background}</h2>
     <div class="card row">
-      {@render row('\uE9F5', t.keepMeasuring, t.keepMeasuringWhy)}
+      {@render row('\uE9F5', t.keepMeasuring, boot.icons ? t.keepMeasuringWhy : t.keepMeasuringAgain)}
       <Toggle label={t.keepMeasuring} checked={kept.care.background} onchange={(background) => void change({ background })} />
     </div>
 

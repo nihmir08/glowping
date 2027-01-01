@@ -39,6 +39,8 @@ const MINUTE: u32 = 60;
 /// Shorter measurements are not worth remembering.
 const WORTH_KEEPING: u32 = 5;
 const KEEP_DAYS: i64 = 90;
+/// Looking up names takes little room on Windows. Under Linux, libraries of the system take part in it.
+const NAME_STACK: usize = if cfg!(windows) { 256 * 1024 } else { 1024 * 1024 };
 /// So many missing answers in a row, including those still on their way, are an outage.
 const OUTAGE: u32 = 6;
 
@@ -57,31 +59,33 @@ pub struct Update {
     #[serde(flatten)]
     pub table: Table,
     pub statement: Statement,
-    other: Option<Comparison>,
-    reference: Option<Comparison>,
+    /// The same target over the other version of IP.
+    pub other: Option<Comparison>,
+    /// A well-known server.
+    pub reference: Option<Comparison>,
     /// What the interface offers to find out more.
-    next: Option<Next>,
+    pub next: Option<Next>,
     #[serde(skip)]
     pub state: State,
 }
 
 /// A target that is measured on the side, without the stations on the way.
 #[derive(Clone, Serialize)]
-struct Comparison {
-    name: &'static str,
-    v6: bool,
-    average: Option<f32>,
-    loss: f32,
+pub struct Comparison {
+    pub name: &'static str,
+    pub v6: bool,
+    pub average: Option<f32>,
+    pub loss: f32,
 }
 
 #[derive(Serialize)]
 pub struct Started {
     pub id: u64,
     pub host: String,
-    ip: IpAddr,
-    v6: bool,
+    pub ip: IpAddr,
+    pub v6: bool,
     /// The target can be reached over IPv4 as well as IPv6.
-    both: bool,
+    pub both: bool,
     /// Milliseconds since 1970.
     began: i64,
 }
@@ -545,7 +549,7 @@ impl Shared {
                             shared.mark(id);
                         }
                     };
-                    let _ = thread::Builder::new().name("name".into()).stack_size(256 * 1024).spawn(lookup);
+                    let _ = thread::Builder::new().name("name".into()).stack_size(NAME_STACK).spawn(lookup);
                 }
             }
         }

@@ -10,6 +10,7 @@
     "tauri": "tauri",
     "app": "tauri build --no-bundle",
     "installer": "tauri build --config src-tauri/tauri.release.conf.json",
+    "packages": "tauri build --config src-tauri/tauri.release.linux.conf.json && cargo build --release -p glowping-terminal --target x86_64-unknown-linux-musl",
     "e2e": "node scripts/e2e.mjs"
   },
   "devDependencies": {

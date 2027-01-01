@@ -1,25 +1,19 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod alerts;
-mod appearance;
 mod atlas;
 mod background;
-mod cli;
 mod discord;
 mod globalping;
-mod languages;
 mod load;
-mod measure;
 mod net;
-mod past;
-mod registry;
-mod settings;
-mod snap;
-mod store;
-mod terminal;
+#[cfg(target_os = "linux")]
+#[path = "linux/mod.rs"]
+mod system;
+#[cfg(windows)]
+#[path = "windows/mod.rs"]
+mod system;
 mod themes;
-mod time;
-mod toast;
 mod updates;
 mod window;
 
@@ -37,19 +31,21 @@ use cli::Wish;
 use glowping_core::{clean_target, judge_load, judge_outside, map::Found, Format, Look, Report, Statement};
 use glowping_data::{Entry, History};
 use glowping_probe::{dns, Knock};
+use glowping_shared::{cli, languages, measure, past, settings, store, time};
 use load::{Loaded, Loading, Step};
 use measure::{Measure, Started, Summary, Update, INTERVAL};
 use past::Past;
 use serde::{Deserialize, Serialize};
-use settings::{Care, Settings, View};
+use settings::{Care, Mode, Settings, View};
 use store::{Recent, Store};
+use system::{appearance, dialog, terminal, toast};
 use tauri::{ipc::Channel, AppHandle, Manager, RunEvent, State, WebviewWindow};
-use tauri_plugin_dialog::DialogExt;
-use themes::Mode;
 
 /// The portable version has a file named `portable` next to the program and keeps everything in the folder `data` there.
 fn portable_dir() -> Option<PathBuf> {
-    let dir = std::env::current_exe().ok()?.parent()?.to_path_buf();
+    // An AppImage unpacks itself somewhere else and says where it really is.
+    let program = std::env::var_os("APPIMAGE").map_or_else(std::env::current_exe, |image| Ok(image.into())).ok()?;
+    let dir = program.parent()?.to_path_buf();
     dir.join("portable").exists().then(|| dir.join("data"))
 }
 
@@ -143,14 +139,9 @@ async fn save(app: AppHandle, window: WebviewWindow, source: Source) -> Result<b
     let Some((report, at)) = report_of(&app, source) else { return Ok(false) };
     let safe: String = report.host.chars().map(|c| if c.is_alphanumeric() || ".-_".contains(c) { c } else { '-' }).collect();
     let page = texts.plain("core.file.page");
-    let chosen = (app.dialog().file().set_parent(&window))
-        .set_file_name(format!("{safe} {}.html", time::file_name(at)))
-        .add_filter(page, &["html"])
-        .add_filter("CSV (Excel)", &["csv"])
-        .add_filter("JSON", &["json"])
-        .add_filter("WinMTR (Text)", &["txt"])
-        .blocking_save_file();
-    let Some(mut path) = chosen.and_then(|chosen| chosen.into_path().ok()) else {
+    let name = format!("{safe} {}.html", time::file_name(at));
+    let kinds = [(page.as_str(), "html"), ("CSV (Excel)", "csv"), ("JSON", "json"), ("WinMTR (Text)", "txt")];
+    let Some(mut path) = dialog::save_file(&window, &name, &kinds)? else {
         return Ok(false);
     };
     let format = path.extension().and_then(|end| Format::from_extension(end.to_str()?));
@@ -348,6 +339,13 @@ fn remove_atlas(atlas: State<Atlas>) {
     atlas.remove();
 }
 
+/// Puts a picture into the clipboard where the page itself cannot do it. The request consists of a PNG and nothing else.
+#[cfg(target_os = "linux")]
+#[tauri::command]
+fn copy_picture(request: tauri::ipc::Request) -> bool {
+    matches!(request.body(), tauri::ipc::InvokeBody::Raw(png) if system::clipboard::set_picture(png))
+}
+
 /// Opens one of the few websites Glowping refers to.
 #[tauri::command]
 fn visit(place: String) {
@@ -384,37 +382,63 @@ fn ready(window: WebviewWindow) {
 
 fn main() {
     let open = match cli::understand(std::env::args().skip(1)) {
+        // Over SSH there is no desktop.
+        #[cfg(target_os = "linux")]
+        Wish::Window(open) if ["DISPLAY", "WAYLAND_DISPLAY"].iter().all(|name| std::env::var_os(name).is_none()) => {
+            let Some(open) = open else { return cli::print(&cli::help(), false) };
+            let live = cli::Live {
+                open,
+                interval: INTERVAL,
+                numeric: false,
+            };
+            std::process::exit(glowping_terminal::run(&live))
+        }
+        #[cfg(target_os = "linux")]
+        Wish::Live(live) => std::process::exit(glowping_terminal::run(&live)),
         Wish::Window(open) => open,
+        #[cfg(not(target_os = "linux"))]
+        Wish::Live(live) => Some(live.open),
         Wish::Report(order) => std::process::exit(cli::report(&order)),
         Wish::Print(text) => return cli::print(&text, false),
         Wish::Wrong(text) => {
             cli::print(&text, true);
             std::process::exit(2);
         }
+        Wish::Update => std::process::exit(2),
         Wish::Uninstall => {
             terminal::set(false);
             return toast::forget(IDENTIFIER);
         }
     };
 
+    system::prepare();
+    #[cfg(target_os = "linux")]
+    system::permission::ensure(&languages::choose(None, None));
     themes::PLAIN.store(std::env::args().any(|arg| arg == "--no-theme"), std::sync::atomic::Ordering::Relaxed);
     let mut context = tauri::generate_context!();
     if let Some(dir) = portable_dir() {
         // Every portable copy is a program of its own: it must not hand its targets to the window of another one.
         let mut hasher = DefaultHasher::new();
         dir.hash(&mut hasher);
-        context.config_mut().identifier = format!("app.glowping.portable.{:x}", hasher.finish());
+        // Names on the bus of Linux must not begin with a digit.
+        let letter = if cfg!(windows) { "" } else { "p" };
+        context.config_mut().identifier = format!("app.glowping.portable.{letter}{:x}", hasher.finish());
     }
-    tauri::Builder::default()
+    let identifier = context.config().identifier.clone();
+    system::pass_on_token(&identifier);
+    let builder = tauri::Builder::default();
+    #[cfg(windows)]
+    let builder = builder.plugin(tauri_plugin_dialog::init());
+    builder
         .plugin(tauri_plugin_single_instance::init(|app, args, _| {
             // Started once more: a new target goes into the window that is already open.
             let open = match cli::understand(args.into_iter().skip(1)) {
                 Wish::Window(open) => open,
                 _ => None,
             };
+            system::receive_token(&app.config().identifier);
             window::come_back(app, window::Wish { open, focus: None });
         }))
-        .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
             start,
@@ -424,6 +448,8 @@ fn main() {
             forget,
             report,
             save,
+            #[cfg(target_os = "linux")]
+            copy_picture,
             history,
             past,
             erase,
@@ -453,7 +479,9 @@ fn main() {
             open_themes
         ])
         .setup(move |app| {
-            updates::clean_up();
+            system::installer::clean_up();
+            // This is the first one, so nobody else needs it.
+            system::receive_token(&identifier);
             let dir = portable_dir().map_or_else(|| app.path().app_local_data_dir(), Ok)?;
             app.manage(Store::open(dir.clone()));
             app.manage(Folder(dir.clone()));

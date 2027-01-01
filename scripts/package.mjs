@@ -1,20 +1,17 @@
-// After `npm run installer`: packs the portable version, signs it and describes both for the update (latest.json).
+// After `npm run installer`: packs the portable version for Windows, signs it and describes both for the update.
 // Needs TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD. Everything ends up in target/release/bundle/upload.
 //   node scripts/package.mjs [address of the downloads]
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { begin, describe, out, release, sign, version } from './release-files.mjs';
 
-const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
-const downloads = process.argv[2] ?? `https://github.com/nihmir08/glowping/releases/download/v${version}`;
-const release = resolve('target/release');
-const out = join(release, 'bundle', 'upload');
 const installer = `Glowping_${version}_x64-setup.exe`;
 const portable = `Glowping_${version}_x64_portable.zip`;
 const built = join(release, 'bundle', 'nsis', installer);
 if (!existsSync(`${built}.sig`)) throw new Error(`${built}.sig is missing. Run \`npm run installer\` first, with the key for signing.`);
 
-rmSync(out, { recursive: true, force: true });
+begin();
 const stage = join(out, 'Glowping');
 mkdirSync(stage, { recursive: true });
 copyFileSync(join(release, 'glowping.exe'), join(stage, 'glowping.exe'));
@@ -43,18 +40,7 @@ execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', `Co
 rmSync(stage, { recursive: true, force: true });
 copyFileSync(built, join(out, installer));
 
-execFileSync(process.execPath, ['node_modules/@tauri-apps/cli/tauri.js', 'signer', 'sign', '--app-version', version, join(out, portable)], { stdio: ['ignore', 'ignore', 'inherit'] });
-const entry = (file, signature) => ({ signature: readFileSync(signature, 'utf8'), url: `${downloads}/${file}` });
-const latest = {
-  version,
-  notes: execFileSync(process.execPath, ['scripts/release-notes.mjs', version], { encoding: 'utf8' }).trim(),
-  pub_date: new Date().toISOString(),
-  platforms: {
-    'windows-x86_64': entry(installer, `${built}.sig`),
-    'windows-x86_64-portable': entry(portable, join(out, `${portable}.sig`)),
-  },
-};
-rmSync(join(out, `${portable}.sig`));
-writeFileSync(join(out, 'latest.json'), JSON.stringify(latest, null, 2));
-for (const file of [installer, portable]) console.log(`${file} (${(statSync(join(out, file)).size / 1024 / 1024).toFixed(1)} MB)`);
-console.log(out);
+describe('windows', {
+  'windows-x86_64': { file: installer, signature: readFileSync(`${built}.sig`, 'utf8') },
+  'windows-x86_64-portable': { file: portable, signature: sign(join(out, portable)) },
+});

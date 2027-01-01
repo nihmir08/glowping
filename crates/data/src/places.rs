@@ -1,6 +1,6 @@
 //! Where in the world an address is, according to the free database of DB-IP (CC BY 4.0, source to be named).
 //!
-//! The file is not part of the program: it is large, and only those who open the map need it. Windows loads just the
+//! The file is not part of the program: it is large, and only those who open the map need it. The system loads just the
 //! few pages of it that a lookup touches.
 
 use std::{net::IpAddr, path::Path};

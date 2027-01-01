@@ -4,6 +4,13 @@
     "decimal": ",",
     "date": "{day}.{month}.{year}, {time}"
   },
+  "linux": {
+    "notify": "Masaüstü bildirimi",
+    "notifyOff": "Sistemde bildirimler kapalı, bu yüzden hiçbir şey görünmeyecek.",
+    "openWindows": "Sistem ayarlarını aç",
+    "themeWindows": "Varsayılan",
+    "likeWindows": "Sistem gibi"
+  },
   "ui": {
     "back": "Geri",
     "minimize": "Simge durumuna küçült",
@@ -159,6 +166,7 @@
     "background": "Arka plan",
     "keepMeasuring": "Arka planda ölçmeye devam et",
     "keepMeasuringWhy": "Pencere kapandıktan sonra Glowping ölçmeye devam eder. Saatin yanındaki simge pencereyi yeniden açar.",
+    "keepMeasuringAgain": "Pencere kapatıldıktan sonra Glowping ölçmeye devam eder. Yeniden başlatmak pencereyi açar.",
     "onTrouble": "Sorun olduğunda",
     "notify": "Windows bildirimi",
     "notifyWhy": "Bir sorun başladığında ve bittiğinde. Glowping ön plandayken gösterilmez.",
@@ -322,6 +330,7 @@
     "updateTroubles": {
       "offline": "GitHub’a şu anda ulaşılamıyor. Daha sonra yeniden deneyin.",
       "locked": "Glowping kendi klasörüne yazamıyor. Klasörü başka bir yere taşıyın.",
+      "canceled": "Kurulum iptal edildi.",
       "failed": "Olmadı. Yeni sürümü GitHub’dan indirin."
     },
     "terminal": "Terminalde komut",
@@ -469,8 +478,19 @@
     "background": {
       "title": "Glowping ölçmeye devam ediyor",
       "text": "Saatin yanındaki simgeye tıklamak pencereyi yeniden açar.",
+      "again": "Yeniden başlatmak pencereyi açar.",
       "open": "Aç",
       "quit": "Çık"
+    },
+    "ping": {
+      "title": "Glowping burada henüz ping gönderemiyor",
+      "text": "Bu sistem buna yalnızca yöneticiler için izin veriyor. Bir kez herkes için izin verebilirsin. Sistem parolanı soracak.",
+      "allow": "İzin ver",
+      "failed": "Bu işe yaramadı. Terminalde şöyle yapılabilir:"
+    },
+    "small": {
+      "title": "Küçük pencere burada kendiliğinden üstte kalmaz",
+      "text": "Üzerine sağ tıklayıp “Her Zaman Üstte” seçeneğini seç."
     },
     "discord": {
       "title": "Glowping bağlandı",

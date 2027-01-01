@@ -9,7 +9,8 @@ use windows_sys::Win32::{
     UI::WindowsAndMessaging::{SendMessageTimeoutW, HWND_BROADCAST, SMTO_ABORTIFHUNG, WM_SETTINGCHANGE},
 };
 
-use crate::{portable_dir, registry::wide};
+use super::registry::wide;
+use crate::portable_dir;
 
 const KEY: &str = "Environment";
 const VALUE: &str = "Path";

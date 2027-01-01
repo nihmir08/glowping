@@ -1,17 +1,25 @@
 //! Which network an address belongs to, and the history of measurements (`History`).
 //!
-//! The table is part of the program file. Windows only loads the few pages of it that a lookup touches, so it costs
+//! The table is part of the program file. The system only loads the few pages of it that a lookup touches, so it costs
 //! neither time at startup nor memory worth mentioning. `scripts/networks.mjs` creates it and describes its format.
 
+mod entry;
+#[cfg(feature = "history")]
 mod history;
 mod hubs;
 mod places;
+#[cfg(not(feature = "history"))]
+mod without;
 
 use std::net::IpAddr;
 
-pub use history::{Entry, History, Minute};
+pub use entry::{Entry, Minute};
+#[cfg(feature = "history")]
+pub use history::History;
 pub use hubs::place_in;
 pub use places::{exchange_at, Places};
+#[cfg(not(feature = "history"))]
+pub use without::History;
 
 static TABLE: &[u8] = include_bytes!("../assets/networks.bin");
 const HEAD: usize = 28;

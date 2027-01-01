@@ -4,6 +4,13 @@
     "decimal": ",",
     "date": "{day}/{month}/{year}, {time}"
   },
+  "linux": {
+    "notify": "Notification sur le bureau",
+    "notifyOff": "Les notifications sont désactivées dans le système, rien n’apparaîtra donc.",
+    "openWindows": "Ouvrir les paramètres du système",
+    "themeWindows": "Par défaut",
+    "likeWindows": "Comme le système"
+  },
   "ui": {
     "back": "Retour",
     "minimize": "Réduire",
@@ -159,6 +166,7 @@
     "background": "Arrière-plan",
     "keepMeasuring": "Continuer à mesurer en arrière-plan",
     "keepMeasuringWhy": "Après la fermeture de la fenêtre, Glowping continue de mesurer. Une icône à côté de l’horloge la rouvre.",
+    "keepMeasuringAgain": "Après la fermeture de la fenêtre, Glowping continue à mesurer. Le relancer la rouvre.",
     "onTrouble": "En cas de problème",
     "notify": "Notification Windows",
     "notifyWhy": "Quand un problème commence et quand il est terminé. Pas tant que Glowping est au premier plan.",
@@ -322,6 +330,7 @@
     "updateTroubles": {
       "offline": "GitHub est injoignable pour le moment. Réessayez plus tard.",
       "locked": "Glowping n’a pas le droit d’écrire dans son dossier. Déplacez-le ailleurs.",
+      "canceled": "L’installation a été annulée.",
       "failed": "Cela n’a pas fonctionné. Téléchargez la nouvelle version depuis GitHub."
     },
     "terminal": "Commande dans le terminal",
@@ -469,8 +478,19 @@
     "background": {
       "title": "Glowping continue de mesurer",
       "text": "Un clic sur l’icône à côté de l’horloge rouvre la fenêtre.",
+      "again": "Relancer Glowping rouvre la fenêtre.",
       "open": "Ouvrir",
       "quit": "Quitter"
+    },
+    "ping": {
+      "title": "Glowping n’a pas encore le droit d’envoyer des pings ici",
+      "text": "Ce système ne l’autorise qu’aux administrateurs. Vous pouvez l’autoriser une fois pour tous. Le système demandera votre mot de passe.",
+      "allow": "Autoriser",
+      "failed": "Cela n’a pas fonctionné. Dans un terminal, faites ainsi :"
+    },
+    "small": {
+      "title": "Ici, la petite fenêtre ne reste pas d’elle-même au premier plan",
+      "text": "Faites un clic droit dessus et choisissez « Toujours au premier plan »."
     },
     "discord": {
       "title": "Glowping est connecté",

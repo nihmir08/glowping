@@ -18,5 +18,6 @@ export default defineConfig({
   plugins: [svelte(), layered],
   clearScreen: false,
   server: { host: '127.0.0.1', port: 1430, strictPort: true, watch: { ignored: ['**/target/**', '**/src-tauri/**'] } },
-  build: { target: 'chrome120', outDir: 'dist', emptyOutDir: true },
+  // The small icon font goes into the styles, so that it is there with the first picture.
+  build: { assetsInlineLimit: 8192, target: 'chrome120', outDir: 'dist', emptyOutDir: true },
 });

@@ -4,7 +4,8 @@ use std::{fs, path::Path, sync::Arc};
 
 use glowping_core::{texts::INCLUDED, Texts};
 use serde::Serialize;
-use windows_sys::Win32::Globalization::{GetUserDefaultUILanguage, LCIDToLocaleName};
+
+use crate::system;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct Language {
@@ -47,14 +48,6 @@ pub fn list(folder: Option<&Path>) -> Vec<Language> {
     all
 }
 
-/// The language Windows speaks, such as `de-DE`.
-fn of_windows() -> String {
-    let mut name = [0u16; 85];
-    // SAFETY: The buffer is passed with its real size.
-    let length = unsafe { LCIDToLocaleName(u32::from(GetUserDefaultUILanguage()), name.as_mut_ptr(), name.len() as i32, 0) };
-    String::from_utf16_lossy(&name[..usize::try_from(length - 1).unwrap_or(0).min(name.len())])
-}
-
 /// The best match among the codes: the same one, or the same language from another country.
 fn closest<'a>(wanted: &str, codes: &'a [String]) -> Option<&'a String> {
     let language = |code: &str| code.split('-').next().unwrap_or_default().to_ascii_lowercase();
@@ -64,10 +57,10 @@ fn closest<'a>(wanted: &str, codes: &'a [String]) -> Option<&'a String> {
         .or_else(|| codes.iter().find(|code| language(code) == language(wanted)))
 }
 
-/// What is set, otherwise the language of Windows, otherwise English.
+/// What is set, otherwise the language of the system, otherwise English.
 pub fn choose(folder: Option<&Path>, set: Option<&str>) -> Arc<Texts> {
     let chosen = set.and_then(|code| open(folder, code));
-    let found = chosen.or_else(|| closest(&of_windows(), &codes(folder)).and_then(|code| open(folder, code)));
+    let found = chosen.or_else(|| closest(&system::language(), &codes(folder)).and_then(|code| open(folder, code)));
     Arc::new(found.or_else(|| Texts::included("en")).expect("English is always there"))
 }
 
@@ -83,7 +76,7 @@ mod tests {
             (found("de-AT"), found("pt-PT"), found("pt-br"), found("fi-FI")),
             (Some("de"), Some("pt-BR"), Some("pt-BR"), None)
         );
-        assert!(of_windows().len() >= 2, "{}", of_windows());
+        assert!(system::language().len() >= 2, "{}", system::language());
         assert_eq!(choose(None, Some("de")).code(), "de");
     }
 

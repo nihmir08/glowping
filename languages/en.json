@@ -4,6 +4,13 @@
     "decimal": ".",
     "date": "{year}-{month}-{day}, {time}"
   },
+  "linux": {
+    "notify": "Desktop notification",
+    "notifyOff": "Notifications are switched off in the system, so nothing will appear.",
+    "openWindows": "Open system settings",
+    "themeWindows": "Default",
+    "likeWindows": "Like the system"
+  },
   "ui": {
     "back": "Back",
     "minimize": "Minimize",
@@ -159,6 +166,7 @@
     "background": "Background",
     "keepMeasuring": "Keep measuring in the background",
     "keepMeasuringWhy": "After closing the window, Glowping keeps measuring. An icon next to the clock opens it again.",
+    "keepMeasuringAgain": "After closing the window, Glowping keeps measuring. Starting it again opens it.",
     "onTrouble": "When there is trouble",
     "notify": "Windows notification",
     "notifyWhy": "When trouble begins and when it is over. Not while Glowping is in front.",
@@ -322,6 +330,7 @@
     "updateTroubles": {
       "offline": "GitHub cannot be reached right now. Try again later.",
       "locked": "Glowping is not allowed to write to its folder. Move it somewhere else.",
+      "canceled": "The installation was canceled.",
       "failed": "That did not work. Download the new version from GitHub."
     },
     "terminal": "Command in the terminal",
@@ -469,8 +478,19 @@
     "background": {
       "title": "Glowping keeps measuring",
       "text": "A click on the icon next to the clock opens it again.",
+      "again": "Starting it again opens the window.",
       "open": "Open",
       "quit": "Quit"
+    },
+    "ping": {
+      "title": "Glowping is not allowed to ping here yet",
+      "text": "This system only lets administrators do that. You can allow it once for everybody. The system will ask for your password.",
+      "allow": "Allow",
+      "failed": "That did not work. In a terminal you can do it like this:"
+    },
+    "small": {
+      "title": "The small window does not stay on top by itself here",
+      "text": "Click on it with the right mouse button and choose “Always on Top”."
     },
     "discord": {
       "title": "Glowping is connected",

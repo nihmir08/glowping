@@ -1,3 +1,10 @@
+/* The icons for systems without those of Windows. Made by scripts/icons.py. */
+@font-face {
+  font-family: 'Glowping Icons';
+  src: url('./assets/icons.woff2') format('woff2');
+  font-display: block;
+}
+
 /* Every color, size and font of the interface, with the values of Windows 11 (WinUI).
    These names are meant to be stable: a theme only has to override what it wants to change.
    New ones also belong into themes/template.css and themes/README.md. */
@@ -5,14 +12,16 @@
   color-scheme: light dark;
 
   --font: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', sans-serif;
-  --font-icons: 'Segoe Fluent Icons', 'Segoe MDL2 Assets';
+  --font-display: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-icons: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', 'Glowping Icons';
   --font-size: 14px;
   --font-size-small: 12px;
 
   --radius-control: 4px;
   --radius-card: 4px;
   --radius-flyout: 8px;
+  /* Corners of the window, where the system leaves them to us. */
+  --radius-window: 0px;
   --space: 8px;
   --page-padding: 20px;
   --titlebar-height: 44px;

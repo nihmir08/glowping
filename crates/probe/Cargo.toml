@@ -1,6 +1,6 @@
 [package]
 name = "glowping-probe"
-description = "Sends the probes and resolves names on Windows, without administrator rights"
+description = "Sends the probes and resolves names, without administrator rights"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -8,7 +8,11 @@ license.workspace = true
 [dependencies]
 glowping-core = { path = "../core" }
 
-[dependencies.windows-sys]
+[target.'cfg(target_os = "linux")'.dependencies]
+idna = "1"
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies.windows-sys]
 workspace = true
 features = [
   "Win32_Foundation",

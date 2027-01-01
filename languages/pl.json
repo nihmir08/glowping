@@ -4,6 +4,13 @@
     "decimal": ",",
     "date": "{day}.{month}.{year}, {time}"
   },
+  "linux": {
+    "notify": "Powiadomienie na pulpicie",
+    "notifyOff": "Powiadomienia są wyłączone w systemie, więc nic się nie pojawi.",
+    "openWindows": "Otwórz ustawienia systemu",
+    "themeWindows": "Domyślny",
+    "likeWindows": "Jak system"
+  },
   "ui": {
     "back": "Wstecz",
     "minimize": "Minimalizuj",
@@ -168,6 +175,7 @@
     "background": "Tło",
     "keepMeasuring": "Mierz dalej w tle",
     "keepMeasuringWhy": "Po zamknięciu okna Glowping mierzy dalej. Ikona obok zegara otwiera je ponownie.",
+    "keepMeasuringAgain": "Po zamknięciu okna Glowping mierzy dalej. Ponowne uruchomienie otwiera je z powrotem.",
     "onTrouble": "Gdy są problemy",
     "notify": "Powiadomienie Windows",
     "notifyWhy": "Gdy problem się zaczyna i gdy się kończy. Nie wtedy, gdy Glowping jest na pierwszym planie.",
@@ -335,6 +343,7 @@
     "updateTroubles": {
       "offline": "GitHub jest teraz nieosiągalny. Spróbuj później.",
       "locked": "Glowping nie może zapisywać w swoim folderze. Przenieś go w inne miejsce.",
+      "canceled": "Instalacja została anulowana.",
       "failed": "Nie udało się. Pobierz nową wersję z GitHuba."
     },
     "terminal": "Polecenie w terminalu",
@@ -486,8 +495,19 @@
     "background": {
       "title": "Glowping mierzy dalej",
       "text": "Kliknięcie ikony obok zegara otwiera okno ponownie.",
+      "again": "Ponowne uruchomienie otwiera okno z powrotem.",
       "open": "Otwórz",
       "quit": "Zakończ"
+    },
+    "ping": {
+      "title": "Glowping nie może tu jeszcze wysyłać pingów",
+      "text": "Ten system pozwala na to tylko administratorom. Możesz zezwolić na to raz dla wszystkich. System poprosi o hasło.",
+      "allow": "Zezwól",
+      "failed": "To się nie udało. W terminalu można to zrobić tak:"
+    },
+    "small": {
+      "title": "Małe okno nie pozostaje tu samo na wierzchu",
+      "text": "Kliknij je prawym przyciskiem myszy i wybierz „Zawsze na wierzchu”."
     },
     "discord": {
       "title": "Glowping jest połączony",

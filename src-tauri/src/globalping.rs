@@ -4,8 +4,8 @@
 use std::{net::IpAddr, time::Duration};
 
 use glowping_core::Look;
+use glowping_shared::system;
 use serde_json::{json, Value};
-use windows_sys::Win32::Globalization::GetUserDefaultGeoName;
 
 use crate::net;
 
@@ -14,18 +14,8 @@ const PACKETS: u32 = 16;
 const PAUSE: Duration = Duration::from_millis(600);
 const ROUNDS: u32 = 60;
 
-/// The country set in Windows, two letters.
 fn country() -> String {
-    let mut name = [0u16; 8];
-    // SAFETY: The buffer is passed with its real size.
-    let length = unsafe { GetUserDefaultGeoName(name.as_mut_ptr(), name.len() as i32) };
-    // The length includes the end mark. Regions larger than a country are numbers.
-    let name = String::from_utf16_lossy(&name[..usize::try_from(length - 1).unwrap_or(0).min(8)]);
-    if name.len() == 2 {
-        name
-    } else {
-        "DE".into()
-    }
+    system::country().unwrap_or_else(|| "DE".into())
 }
 
 /// Close to home first, including ordinary home connections, then further and further away.

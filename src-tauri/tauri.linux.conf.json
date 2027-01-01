@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "targets": ["deb", "rpm", "appimage"],
+    "homepage": "https://github.com/nihmir08/glowping",
+    "license": "MIT",
+    "longDescription": "Lag, dropouts, robot voices? Glowping measures every station between you and a target, finds the one where packets get lost, and tells you in plain words who has to fix it.",
+    "linux": {
+      "deb": {
+        "section": "net",
+        "depends": ["libssl3"],
+        "recommends": ["pkexec", "xdg-desktop-portal", "xdg-utils"],
+        "desktopTemplate": "packages/glowping.desktop",
+        "postInstallScript": "packages/installed.sh",
+        "files": {
+          "/usr/lib/sysctl.d/49-glowping-ping.conf": "packages/ping.conf",
+          "/usr/share/icons/hicolor/scalable/apps/glowping.svg": "app-icon.svg"
+        }
+      },
+      "rpm": {
+        "depends": ["libssl.so.3()(64bit)"],
+        "recommends": ["xdg-desktop-portal", "xdg-utils"],
+        "desktopTemplate": "packages/glowping.desktop",
+        "postInstallScript": "packages/installed.sh",
+        "files": {
+          "/usr/lib/sysctl.d/49-glowping-ping.conf": "packages/ping.conf",
+          "/usr/share/icons/hicolor/scalable/apps/glowping.svg": "app-icon.svg"
+        }
+      }
+    }
+  }
+}
