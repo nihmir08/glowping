@@ -4417,12 +4417,12 @@ SOFTWARE.
 
 ### MIT License
 
-- [glowping-core 1.0.1](https://crates.io/crates/glowping-core)
-- [glowping-data 1.0.1](https://crates.io/crates/glowping-data)
-- [glowping-probe 1.0.1](https://crates.io/crates/glowping-probe)
-- [glowping-shared 1.0.1](https://crates.io/crates/glowping-shared)
-- [glowping-terminal 1.0.1](https://crates.io/crates/glowping-terminal)
-- [glowping 1.0.1](https://crates.io/crates/glowping)
+- [glowping-core 1.1.0](https://crates.io/crates/glowping-core)
+- [glowping-data 1.1.0](https://crates.io/crates/glowping-data)
+- [glowping-probe 1.1.0](https://crates.io/crates/glowping-probe)
+- [glowping-shared 1.1.0](https://crates.io/crates/glowping-shared)
+- [glowping-terminal 1.1.0](https://crates.io/crates/glowping-terminal)
+- [glowping 1.1.0](https://crates.io/crates/glowping)
 - [brotli-decompressor 6.4.2](https://github.com/dropbox/rust-brotli-decompressor)
 - [dlopen2 0.8.2](https://github.com/OpenByteDev/dlopen2)
 - [dlopen2_derive 0.4.3](https://github.com/OpenByteDev/dlopen2)
