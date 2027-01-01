@@ -3562,10 +3562,10 @@ SOFTWARE.
 
 ### MIT License
 
-- [glowping-core 1.0.0](https://crates.io/crates/glowping-core)
-- [glowping-data 1.0.0](https://crates.io/crates/glowping-data)
-- [glowping-probe 1.0.0](https://crates.io/crates/glowping-probe)
-- [glowping 1.0.0](https://crates.io/crates/glowping)
+- [glowping-core 1.0.1](https://crates.io/crates/glowping-core)
+- [glowping-data 1.0.1](https://crates.io/crates/glowping-data)
+- [glowping-probe 1.0.1](https://crates.io/crates/glowping-probe)
+- [glowping 1.0.1](https://crates.io/crates/glowping)
 - [brotli-decompressor 6.4.2](https://github.com/dropbox/rust-brotli-decompressor)
 - [dpi 0.1.2](https://github.com/rust-windowing/winit)
 - [intl_pluralrules 7.0.2](https://github.com/zbraniecki/pluralrules)

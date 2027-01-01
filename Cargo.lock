@@ -1256,7 +1256,7 @@ checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
 
 [[package]]
 name = "glowping"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "flate2",
  "futures-util",
@@ -1279,11 +1279,11 @@ dependencies = [
 
 [[package]]
 name = "glowping-console"
-version = "1.0.0"
+version = "1.0.1"
 
 [[package]]
 name = "glowping-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "intl_pluralrules",
  "serde",
@@ -1293,7 +1293,7 @@ dependencies = [
 
 [[package]]
 name = "glowping-data"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "glowping-core",
  "maxminddb",
@@ -1303,7 +1303,7 @@ dependencies = [
 
 [[package]]
 name = "glowping-probe"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "glowping-core",
  "windows-sys 0.61.2",
